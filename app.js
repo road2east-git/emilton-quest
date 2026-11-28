@@ -4,7 +4,10 @@ let state=JSON.parse(localStorage.getItem(key)||'null')||{v:{},r:{},notes:[],sta
 let view='', active=0, popup=[], choices=[], locked=false, miniTimer;
 function save(){localStorage.setItem(key,JSON.stringify(state));document.querySelector('#score').textContent='★ '+state.stars+' 별'}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function hint(en,ko){const i=popup.push([en,ko])-1;return '<button class="eng" onclick="show('+i+')">'+esc(en)+'</button>'}
+function hint(en,ko){
+  const label=esc(en).replace('_____', '<span class="answer-blank" role="img" aria-label="빈칸"></span>');
+  const i=popup.push([en,ko])-1;
+  return '<button class="eng" onclick="show('+i+')">'+label+'</button>'}
 function show(i){meaning(...popup[i])}
 function meaning(en,ko){document.querySelector('#meaning').innerHTML='<h2>'+esc(en)+'</h2><p>'+esc(ko)+'</p>';dialog.showModal()}
 function shell(section){clearTimeout(miniTimer);view=section;popup=[];locked=false;document.querySelector('nav').innerHTML=['홈','단어 퀘스트','리딩 탐험','내 단어장'].map((x,i)=>'<button class="'+(['home','v','r','notes'][i]===section?'active':'')+'" onclick="'+['home()','listV()','listR()','notes()'][i]+'">'+x+'</button>').join('');window.scrollTo(0,0)}
