@@ -76,7 +76,9 @@ const sheetSync = (() => {
       if(cfg.code&&(dirty||session!==generation))schedule(350);
     }
   }
+  function detach(){generation++;cfg={code:"",versions:{}};settings();clearTimeout(timer);message("자녀 기기 연결")}
   function open(){
+    if(homework.parent()){homework.settings();return}
     const root=document.querySelector('#meaning');
     root.innerHTML='<h2>자녀 학습 기록</h2><p id="syncMessage"></p>';
     const form=document.createElement('div');
@@ -84,13 +86,13 @@ const sheetSync = (() => {
     if(cfg.code){
       form.innerHTML='<p>이 기기의 진도와 단어장을 부모님 시트에 자동 저장해요.</p><button class="minor" id="syncNow">지금 저장</button> <button class="minor" id="disconnect">이 기기 연결 해제</button>';
       form.querySelector('#syncNow').onclick=sync;
-      form.querySelector('#disconnect').onclick=()=>{generation++;cfg={code:'',versions:{}};settings();clearTimeout(timer);message('자녀 기기 연결');dialog.close()};
+      form.querySelector('#disconnect').onclick=()=>{detach();dialog.close();course.refresh()};
     }else{
       form.innerHTML='<p>자녀가 공부하는 기기에서만 부모님 시트의 ‘연결’ 탭 B2 코드를 입력하세요. 이 기기에 있는 진도와 단어장도 함께 저장합니다.</p><label>학습 코드 <input type="password" autocomplete="off" maxlength="38" id="pairCode"></label> <button class="minor" id="pair">연결하고 복원</button>';
       form.querySelector('#pair').onclick=()=>{
         const code=form.querySelector('#pairCode').value.trim().toLowerCase();
         if(!/^[a-f0-9]{32}$/.test(code)){message('32자리 연결 코드를 확인해 주세요');return}
-        generation++;cfg={code,versions:{}};settings();signatures=remember();dialog.close();sync();
+        generation++;cfg={code,versions:{}};settings();signatures=remember();dialog.close();sync();homework.queue(0);
       };
     }
     dialog.showModal();
@@ -102,5 +104,9 @@ const sheetSync = (() => {
     window.addEventListener('online',sync);
     document.addEventListener('visibilitychange',()=>{if(cfg.code&&!document.hidden)sync()});
   }
-  return {init,changed};
+  async function homeworkRequest(code,changes){
+    const response=await fetch(endpoint,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({feature:'homework',code,changes}),signal:AbortSignal.timeout(45000)});
+    return response.json();
+  }
+  return {init,changed,open,detach,childCode:()=>cfg.code,homeworkRequest};
 })();
