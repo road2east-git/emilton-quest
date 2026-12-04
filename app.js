@@ -11,7 +11,21 @@ function hint(en,ko){
   return '<button class="eng" onclick="show('+i+')">'+label+'</button>'}
 function show(i){meaning(...popup[i])}
 function meaning(en,ko){document.querySelector('#meaning').innerHTML='<h2>'+esc(en)+'</h2><p>'+esc(ko)+'</p>';dialog.showModal()}
-function shell(section){clearTimeout(miniTimer);view=section;popup=[];locked=false;document.querySelector('nav').innerHTML=['홈','단어 퀘스트','리딩 탐험','문법 놀이터','내 단어장'].map((x,i)=>'<button class="'+(['home','v','r','g','notes'][i]===section?'active':'')+'" onclick="'+['home()','listV()','listR()','listGrammar()','notes()'][i]+'">'+x+'</button>').join('');window.scrollTo(0,0)}
+function shell(section){clearTimeout(miniTimer);view=section;popup=[];locked=false;const nav=document.querySelector('nav');
+  if(!nav.children.length){
+    const tabs=[['home','홈',home],['v','단어 퀘스트',listV],['r','리딩 탐험',listR],['g','문법 놀이터',listGrammar],['notes','내 단어장',notes]];
+    for(const [id,label,go] of tabs){
+      const button=document.createElement('button');
+      button.type='button';button.dataset.section=id;button.textContent=label;
+      button.addEventListener('click',go);nav.append(button);
+    }
+  }
+  for(const button of nav.children){
+    const current=button.dataset.section===section;
+    button.classList.toggle('active',current);
+    if(current)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
+  }
+  window.scrollTo(0,0)}
 function prog(kind,i){const bag=state[kind];return bag[i]||(bag[i]={pos:0,miss:[],done:false})}
 function bar(n,total){return '<div class="bar"><i style="width:'+Math.min(100,n/total*100)+'%"></i></div>'}
 function resume(){const last=state.last;if(!last)return vocab(0);if(last.kind==='g')return grammar(last.i);last.kind==='v'?vocab(last.i):read(last.i)}
