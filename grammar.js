@@ -6,8 +6,8 @@ function listGrammar() {
   shell('g');
   const cards = grammarLessons.map((lesson,i) => {
     const p = state.g[i];
-    const status = p?.done ? '★ 스티커 획득 · 다시 놀기' : p ? (p.awarded?'★ ':'')+grammarPhases[p.pos]+' 이어하기' : '탐험 시작';
-    return '<button onclick="grammar('+i+')"><small>'+ (i+1)+'단원 · 교재 '+grammarPages[i]+'쪽</small><strong>'+esc(lesson.mission)+'</strong>'+esc(lesson.name)+'<small>'+status+'</small></button>';
+    const status = p?.done ? '★ 스티커 획득, 다시 놀기' : p ? (p.awarded?'★ ':'')+grammarPhases[p.pos]+' 이어하기' : '탐험 시작';
+    return '<button onclick="grammar('+i+')"><small>'+ (i+1)+'단원, 교재 '+grammarPages[i]+'쪽</small><strong>'+esc(lesson.mission)+'</strong>'+esc(lesson.name)+'<small>'+status+'</small></button>';
   });
   app.innerHTML = '<h1>🧩 문법 놀이터</h1><p>학원에서 배울 단원을 골라요.</p><div class="grammar-menu">'+cards.join('')+'</div>';
 }
@@ -17,7 +17,7 @@ function grammar(i) {
   if(!p.route){p.route=shuffled(lesson.scenes.map((_,j)=>j));save()}
   if(p.done)return grammarReward(i);
   const stage=p.pos;
-  app.innerHTML='<section class="panel grammar-panel"><button class="back" onclick="listGrammar()">‹ 문법 놀이터</button><small class="grammar-status">　'+(i+1)+'단원 · '+grammarPhases[stage]+'</small><h1>'+esc(lesson.mission)+'</h1>'+bar(stage,4)+'<div id="activity"></div><div id="gFeedback" class="grammar-feedback" aria-live="polite"></div><div id="gNext"></div></section>';
+  app.innerHTML='<section class="panel grammar-panel"><button class="back" onclick="listGrammar()">‹ 문법 놀이터</button><small class="grammar-status">　'+(i+1)+'단원, '+grammarPhases[stage]+'</small><h1>'+esc(lesson.mission)+'</h1>'+bar(stage,4)+'<div id="activity"></div><div id="gFeedback" class="grammar-feedback" aria-live="polite"></div><div id="gNext"></div></section>';
   if(stage===0) return grammarExplore(i,p.seen?.at(-1)??0);
   if(stage===3) return grammarBuild(i);
   grammarMatch(i,stage);
@@ -33,7 +33,7 @@ function grammarExplore(i,j) {
   const act=document.querySelector('#activity');
   act.innerHTML='<p>'+esc(lesson.rule)+'</p><div class="grammar-tabs">'+lesson.scenes.map((s,k)=>'<button aria-pressed="'+(j===k)+'" onclick="grammarExplore('+i+','+k+')">'+(p.seen.includes(k)?'✓ ':'')+esc(s.label)+'</button>').join('')+'</div><div class="grammar-stage">'+grammarScene(i,j)+hint(scene.en,scene.ko)+' <button class="help" id="say">♫ 영어 듣기</button><p>'+esc(scene.why)+'</p></div><small>그림을 두 가지 이상 눌러 비교해요.</small>';
   if(i===19) {
-    act.insertAdjacentHTML('afterbegin','<div class="grammar-atlas">'+lesson.scenes.map((v,k)=>'<button aria-pressed="'+(k===j)+'" onclick="grammarExplore('+i+','+k+')">'+grammarArt(20,k,v)+'<b>'+['in','on','under','next to'][k]+'</b> · '+esc(v.label)+'</button>').join('')+'</div>');
+    act.insertAdjacentHTML('afterbegin','<div class="grammar-atlas">'+lesson.scenes.map((v,k)=>'<button aria-pressed="'+(k===j)+'" onclick="grammarExplore('+i+','+k+')">'+grammarArt(20,k,v)+'<b>'+['in','on','under','next to'][k]+'</b>, '+esc(v.label)+'</button>').join('')+'</div>');
   }
   if(i===7 || i===14) {
     const forms=i===7?[['She','is','a pilot.'],['Is','she','a pilot?']]:[['Mina','swims.'],['Does','Mina','swim?']];

@@ -1,6 +1,6 @@
 window.grammarLessons.push(
 {
-  "name": "이것과 저것 · 긍정과 부정",
+  "name": "이것과 저것, 긍정과 부정",
   "mission": "보물 부두",
   "rule": "말하는 사람의 자리에서 가까운지 먼지, 물건이 하나인지 여럿인지 살펴봐요.",
   "scenes": [
@@ -51,7 +51,7 @@ window.grammarLessons.push(
   ]
 },
 {
-  "name": "이것과 저것 · 예/아니요 질문",
+  "name": "이것과 저것, 예/아니요 질문",
   "mission": "수수께끼 상점",
   "rule": "가리키는 물건 하나에는 Is, 여러 개에는 Are를 앞세워 물어요.",
   "scenes": [
@@ -149,7 +149,7 @@ window.grammarLessons.push(
   ]
 },
 {
-  "name": "have와 has · 긍정과 부정",
+  "name": "have와 has, 긍정과 부정",
   "mission": "가방 검사소",
   "rule": "가진 것을 말해요. he나 she 뒤에는 has, doesn’t 뒤에는 기본 모양 have를 써요.",
   "scenes": [
@@ -200,7 +200,7 @@ window.grammarLessons.push(
   ]
 },
 {
-  "name": "일반동사 · 긍정과 부정",
+  "name": "일반동사, 긍정과 부정",
   "mission": "주간 운동 중계",
   "rule": "달력에서 반복되는 행동을 봐요. 한 사람을 he나 she로 부르는 긍정문에서는 보통 동사 끝에 -s가 붙어요.",
   "scenes": [
@@ -249,7 +249,7 @@ window.grammarLessons.push(
   ]
 },
 {
-  "name": "일반동사 · 예/아니요 질문",
+  "name": "일반동사, 예/아니요 질문",
   "mission": "비밀 일과표",
   "rule": "평소에 하는 일인지 물을 때 I, you, we, they 앞에는 Do, he, she, it이나 한 사람의 이름 앞에는 Does를 놓아요.",
   "scenes": [
@@ -290,7 +290,7 @@ window.grammarLessons.push(
   ]
 },
 {
-  "name": "일반동사 · 의문사 질문",
+  "name": "일반동사, 의문사 질문",
   "mission": "소풍 가방의 비밀",
   "rule": "모르는 것이 무엇인지 물을 때 What을 맨 앞에 두고, 주어에 맞는 do나 does를 이어 붙여요.",
   "scenes": [
@@ -333,7 +333,7 @@ window.grammarLessons.push(
   ]
 },
 {
-  "name": "can과 can’t · 능력",
+  "name": "can과 can’t, 능력",
   "mission": "로봇 능력 시험",
   "rule": "할 수 있는 일은 can, 할 수 없는 일은 can’t로 말해요. 능력을 나타내는 말 뒤에는 동사의 기본 모양이 와요.",
   "scenes": [

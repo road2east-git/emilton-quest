@@ -6,21 +6,21 @@ window.curriculumDays.push(
       {
         subject: '문학',
         books: ['reading', 'comp'],
-        title: 'Lesson 8 · Whatever the Weather',
-        activity: '어휘 토론 · 독해 워크북 93–99쪽',
-        quiz: 'Lesson 7 독해 퀴즈 · 독해 워크북 88–92쪽'
+        title: 'Lesson 8, Whatever the Weather',
+        activity: '어휘 토론, 독해 워크북 93–99쪽',
+        quiz: 'Lesson 7 독해 퀴즈, 독해 워크북 88–92쪽'
       },
       {
         subject: '소설',
         books: ['novel', 'novelwb'],
-        title: 'Flat Stanley · Unit 1',
-        activity: 'Chapter 1–2 · 소설 워크북 19–22쪽'
+        title: 'Flat Stanley, Unit 1',
+        activity: 'Chapter 1–2, 소설 워크북 19–22쪽'
       },
       {
         subject: '문법',
         books: ['grammar', 'grammarwb'],
-        title: 'Unit 20 · Prepositions of Place',
-        activity: '장소를 나타내는 전치사 · 문법 본책 100–103쪽'
+        title: 'Unit 20, Prepositions of Place',
+        activity: '장소를 나타내는 전치사, 문법 본책 100–103쪽'
       }
     ],
     tasks: [
@@ -40,16 +40,16 @@ window.curriculumDays.push(
       {
         subject: '문학',
         books: ['reading', 'comp'],
-        title: 'Lesson 8 · Whatever the Weather',
-        activity: '내용 이해, 등장인물과 줄거리 살펴보기, 비판적 토론 · 독해 워크북 102–106쪽',
-        quiz: 'Lesson 8 어휘 퀴즈 · 독해 워크북 94–96쪽'
+        title: 'Lesson 8, Whatever the Weather',
+        activity: '내용 이해, 등장인물과 줄거리 살펴보기, 비판적 토론, 독해 워크북 102–106쪽',
+        quiz: 'Lesson 8 어휘 퀴즈, 독해 워크북 94–96쪽'
       },
       {
         subject: '소설',
         books: ['novel', 'novelwb'],
-        title: 'Flat Stanley · Unit 2',
-        activity: 'Chapter 3 · 소설 워크북 23–26쪽',
-        quiz: 'Unit 1 퀴즈 · 소설 워크북 19–22쪽'
+        title: 'Flat Stanley, Unit 2',
+        activity: 'Chapter 3, 소설 워크북 23–26쪽',
+        quiz: 'Unit 1 퀴즈, 소설 워크북 19–22쪽'
       },
       {
         subject: '특별 활동',
@@ -74,22 +74,22 @@ window.curriculumDays.push(
       {
         subject: '문학 쓰기',
         books: ['reading', 'writing'],
-        title: 'Lesson 8 · Get Ready For Weather',
-        activity: '글감 정리와 초안 쓰기 · 쓰기 워크북 30–32쪽',
-        quiz: 'Lesson 8 독해 퀴즈 · 독해 워크북 102–106쪽'
+        title: 'Lesson 8, Get Ready For Weather',
+        activity: '글감 정리와 초안 쓰기, 쓰기 워크북 30–32쪽',
+        quiz: 'Lesson 8 독해 퀴즈, 독해 워크북 102–106쪽'
       },
       {
         subject: '소설',
         books: ['novel', 'novelwb'],
-        title: 'Flat Stanley · Unit 3',
-        activity: 'Chapter 4 · 소설 워크북 27–30쪽',
-        quiz: 'Unit 2 퀴즈 · 소설 워크북 23–26쪽'
+        title: 'Flat Stanley, Unit 3',
+        activity: 'Chapter 4, 소설 워크북 27–30쪽',
+        quiz: 'Unit 2 퀴즈, 소설 워크북 23–26쪽'
       },
       {
         subject: '문법',
         books: ['grammar', 'grammarwb'],
         title: 'Unit 17–20 Review',
-        activity: '17–20단원 복습 · 문법 본책 104–107쪽'
+        activity: '17–20단원 복습, 문법 본책 104–107쪽'
       }
     ],
     tasks: [
@@ -107,21 +107,21 @@ window.curriculumDays.push(
       {
         subject: '소설',
         books: ['novel', 'novelwb'],
-        title: 'Flat Stanley · Unit 4',
-        activity: 'Chapter 5 · 소설 워크북 31–34쪽',
-        quiz: 'Unit 3 퀴즈 · 소설 워크북 27–30쪽'
+        title: 'Flat Stanley, Unit 4',
+        activity: 'Chapter 5, 소설 워크북 31–34쪽',
+        quiz: 'Unit 3 퀴즈, 소설 워크북 27–30쪽'
       },
       {
         subject: '소설',
         books: ['novel', 'novelwb'],
-        title: 'Flat Stanley · Book Report',
+        title: 'Flat Stanley, Book Report',
         activity: '독서 보고서 쓰기'
       },
       {
         subject: '어휘',
         books: ['vocab', 'vocabwb'],
-        title: 'Unit 7 · Review',
-        activity: '7단원 복습 · 복습 활동지'
+        title: 'Unit 7, Review',
+        activity: '7단원 복습, 복습 활동지'
       }
     ],
     tasks: [

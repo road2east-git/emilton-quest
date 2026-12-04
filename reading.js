@@ -3,7 +3,7 @@ window.readings = [
     "book": "HMH Into Reading",
     "title": "The Missing Wheel",
     "ko": "사라진 바퀴",
-    "page": "Module 5 · Going Places · 14쪽부터",
+    "page": "Module 5, Going Places, 14쪽부터",
     "lines": [
       {
         "en": "Nora builds a cart for the race.",
@@ -81,7 +81,7 @@ window.readings = [
     "book": "HMH Into Reading",
     "title": "A Cloudy Hike",
     "ko": "구름 낀 날의 산책",
-    "page": "Module 6 · Protect Yourself · 172~173쪽",
+    "page": "Module 6, Protect Yourself, 172~173쪽",
     "lines": [
       {
         "en": "Dark clouds cover the hill.",
@@ -156,7 +156,7 @@ window.readings = [
     "book": "Flat Stanley",
     "title": "The Paper Tunnel",
     "ko": "종이 터널",
-    "page": "Chapter 1 · The Big Bulletin Board · 1쪽부터",
+    "page": "Chapter 1, The Big Bulletin Board, 1쪽부터",
     "lines": [
       {
         "en": "A paper mouse waits beside a box.",
@@ -233,7 +233,7 @@ window.readings = [
     "book": "Flat Stanley",
     "title": "Wind on the Hill",
     "ko": "언덕 위의 바람",
-    "page": "Chapter 3 · Stanley the Kite · 23쪽부터",
+    "page": "Chapter 3, Stanley the Kite, 23쪽부터",
     "lines": [
       {
         "en": "Leo carries a kite up the hill.",

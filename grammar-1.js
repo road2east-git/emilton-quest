@@ -321,7 +321,7 @@ window.grammarLessons.push(
   ]
 },
 {
-  "name": "be동사의 예·아니요 질문",
+  "name": "be동사의 예/아니요 질문",
   "mission": "비밀 신분증",
   "rule": "소개하는 문장에서 am/is/are를 주어 앞으로 옮기면 맞는지 묻는 질문이 돼요.",
   "scenes": [

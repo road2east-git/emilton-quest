@@ -70,7 +70,7 @@ const sheetSync = (() => {
       if(!reply.ok||!Array.isArray(reply.progress)||!Array.isArray(reply.notes))throw Error('save');
       merge(reply);retry=2000;message(dirty?'저장 대기':'자동 저장됨');
     }catch{
-      if(session===generation){message('기기에 저장됨 · 재시도 대기');retry=Math.min(retry*2,60000);schedule(retry)}
+      if(session===generation){message('기기에 저장됨, 재시도 대기');retry=Math.min(retry*2,60000);schedule(retry)}
     }finally{
       busy=false;
       if(cfg.code&&(dirty||session!==generation))schedule(350);

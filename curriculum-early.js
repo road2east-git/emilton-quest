@@ -3,8 +3,8 @@ window.curriculumDays.push(
   {
     day: 1, week: 1,
     classes: [
-      {subject: "문학", books: ["reading", "comp"], title: "Lesson 5 · Wild Weather", activity: "어휘 토론 · 독해 워크북 54–60쪽"},
-      {subject: "문학", books: ["reading", "comp"], title: "Lesson 5 · Wild Weather", activity: "내용 이해, 등장인물과 줄거리, 비판적 토론 · 독해 워크북 62–66쪽"},
+      {subject: "문학", books: ["reading", "comp"], title: "Lesson 5, Wild Weather", activity: "어휘 토론, 독해 워크북 54–60쪽"},
+      {subject: "문학", books: ["reading", "comp"], title: "Lesson 5, Wild Weather", activity: "내용 이해, 등장인물과 줄거리, 비판적 토론, 독해 워크북 62–66쪽"},
       {subject: "어휘", books: ["vocab", "vocabwb"], title: "Unit 7A", activity: "어휘 본책 76–80쪽"}
     ],
     tasks: [
@@ -19,9 +19,9 @@ window.curriculumDays.push(
   {
     day: 3, week: 1,
     classes: [
-      {subject: "문학 쓰기", books: ["reading", "writing"], title: "Lesson 5 · Wild Weather", activity: "글 쓸 내용 준비하기와 초고 쓰기 · 쓰기 워크북 18–20쪽", quiz: "Lesson 5 어휘 퀴즈 · 독해 워크북 55–57쪽"},
-      {subject: "문학", books: ["reading", "comp"], title: "Lesson 6 · Cloudette", activity: "어휘 토론 · 독해 워크북 67–73쪽", quiz: "Lesson 5 독해 퀴즈 · 독해 워크북 62–66쪽"},
-      {subject: "문법", books: ["grammar", "grammarwb"], title: "Unit 18 · Can (Ability)", activity: "할 수 있는지 묻고 Yes/No로 답하기 · 문법 본책 92–95쪽"}
+      {subject: "문학 쓰기", books: ["reading", "writing"], title: "Lesson 5, Wild Weather", activity: "글 쓸 내용 준비하기와 초고 쓰기, 쓰기 워크북 18–20쪽", quiz: "Lesson 5 어휘 퀴즈, 독해 워크북 55–57쪽"},
+      {subject: "문학", books: ["reading", "comp"], title: "Lesson 6, Cloudette", activity: "어휘 토론, 독해 워크북 67–73쪽", quiz: "Lesson 5 독해 퀴즈, 독해 워크북 62–66쪽"},
+      {subject: "문법", books: ["grammar", "grammarwb"], title: "Unit 18, Can (Ability)", activity: "할 수 있는지 묻고 Yes/No로 답하기, 문법 본책 92–95쪽"}
     ],
     tasks: [
       {id: "rewrite-17", cancelled: true, book: "writing", text: "16쪽 미완성분이 있으면 마치기", note: "17쪽 다시 쓰기는 생략해요."},
@@ -35,7 +35,7 @@ window.curriculumDays.push(
     day: 8, week: 2,
     classes: [
       {subject: "평가", books: [], title: "Diagnostic Term Test", activity: "학기 진단평가"},
-      {subject: "문학", books: ["reading", "comp"], title: "Lesson 6 · Cloudette", activity: "내용 이해, 등장인물과 줄거리 · 독해 워크북 75–77쪽", quiz: "Lesson 6 어휘 퀴즈 · 독해 워크북 68–70쪽"}
+      {subject: "문학", books: ["reading", "comp"], title: "Lesson 6, Cloudette", activity: "내용 이해, 등장인물과 줄거리, 독해 워크북 75–77쪽", quiz: "Lesson 6 어휘 퀴즈, 독해 워크북 68–70쪽"}
     ],
     tasks: [
       {id: "read-131", book: "reading", text: "131–150쪽 두 번 읽기"},
@@ -47,9 +47,9 @@ window.curriculumDays.push(
   {
     day: 10, week: 2,
     classes: [
-      {subject: "문학", books: ["reading", "comp"], title: "Lesson 6 · Cloudette", activity: "비판적 토론 · 독해 워크북 78–79쪽"},
-      {subject: "문학 쓰기", books: ["reading", "writing"], title: "Lesson 6 · Cloudette", activity: "글 쓸 내용 준비하기와 초고 쓰기 · 쓰기 워크북 22–24쪽"},
-      {subject: "어휘", books: ["vocab", "vocabwb"], title: "Unit 7B", activity: "어휘 본책 81–82쪽", quiz: "Unit 7A 단어 뜻 퀴즈 · 어휘 본책 78–79쪽"}
+      {subject: "문학", books: ["reading", "comp"], title: "Lesson 6, Cloudette", activity: "비판적 토론, 독해 워크북 78–79쪽"},
+      {subject: "문학 쓰기", books: ["reading", "writing"], title: "Lesson 6, Cloudette", activity: "글 쓸 내용 준비하기와 초고 쓰기, 쓰기 워크북 22–24쪽"},
+      {subject: "어휘", books: ["vocab", "vocabwb"], title: "Unit 7B", activity: "어휘 본책 81–82쪽", quiz: "Unit 7A 단어 뜻 퀴즈, 어휘 본책 78–79쪽"}
     ],
     tasks: [
       {id: "read-131", book: "reading", text: "131–150쪽 두 번 읽기"},
@@ -60,9 +60,9 @@ window.curriculumDays.push(
   {
     day: 15, week: 3,
     classes: [
-      {subject: "문학", books: ["reading", "comp"], title: "Lesson 7 · Get Ready For Weather", activity: "어휘 토론 · 독해 워크북 80–86쪽", quiz: "Lesson 6 독해 퀴즈 · 독해 워크북 75–79쪽"},
-      {subject: "문학", books: ["reading", "comp"], title: "Lesson 7 · Get Ready For Weather", activity: "내용 이해, 등장인물과 줄거리 · 독해 워크북 88–90쪽"},
-      {subject: "어휘", books: ["vocab", "vocabwb"], title: "Unit 7", activity: "쓰기 연습 · 어휘 워크북 56쪽과 58쪽", quiz: "Unit 7B 단어 뜻과 뜻 연결하기 퀴즈 · 어휘 본책 78–80쪽"}
+      {subject: "문학", books: ["reading", "comp"], title: "Lesson 7, Get Ready For Weather", activity: "어휘 토론, 독해 워크북 80–86쪽", quiz: "Lesson 6 독해 퀴즈, 독해 워크북 75–79쪽"},
+      {subject: "문학", books: ["reading", "comp"], title: "Lesson 7, Get Ready For Weather", activity: "내용 이해, 등장인물과 줄거리, 독해 워크북 88–90쪽"},
+      {subject: "어휘", books: ["vocab", "vocabwb"], title: "Unit 7", activity: "쓰기 연습, 어휘 워크북 56쪽과 58쪽", quiz: "Unit 7B 단어 뜻과 뜻 연결하기 퀴즈, 어휘 본책 78–80쪽"}
     ],
     tasks: [
       {id: "study-81", book: "comp", text: "81–83쪽 공부하기"},
@@ -78,9 +78,9 @@ window.curriculumDays.push(
   {
     day: 17, week: 3,
     classes: [
-      {subject: "문학", books: ["reading", "comp"], title: "Lesson 7 · Get Ready For Weather", activity: "비판적 토론 · 독해 워크북 91–92쪽", quiz: "Lesson 7 어휘 퀴즈 · 독해 워크북 81–83쪽"},
-      {subject: "문학 쓰기", books: ["reading", "writing"], title: "Lesson 7 · Get Ready For Weather", activity: "글 쓸 내용 준비하기와 초고 쓰기 · 쓰기 워크북 26–28쪽"},
-      {subject: "문법", books: ["grammar", "grammarwb"], title: "Unit 19 · Adjectives", activity: "형용사 · 문법 본책 96–99쪽"}
+      {subject: "문학", books: ["reading", "comp"], title: "Lesson 7, Get Ready For Weather", activity: "비판적 토론, 독해 워크북 91–92쪽", quiz: "Lesson 7 어휘 퀴즈, 독해 워크북 81–83쪽"},
+      {subject: "문학 쓰기", books: ["reading", "writing"], title: "Lesson 7, Get Ready For Weather", activity: "글 쓸 내용 준비하기와 초고 쓰기, 쓰기 워크북 26–28쪽"},
+      {subject: "문법", books: ["grammar", "grammarwb"], title: "Unit 19, Adjectives", activity: "형용사, 문법 본책 96–99쪽"}
     ],
     tasks: [
       {id: "read-159", book: "reading", text: "159–168쪽 두 번 읽기"},
