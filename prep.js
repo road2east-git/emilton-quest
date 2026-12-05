@@ -65,6 +65,7 @@ const prep = (() => {
     const d=Number(value);
     if(!curriculumDays.some(x=>x.day===d))return;
     sessionStorage.setItem(pickKey,dateKey()+'/'+d);
+    appNavigation.rememberHomeDay(d);
     document.querySelector('#prep-action').innerHTML=homeAction(d);
   }
   function entry(d){
@@ -87,7 +88,7 @@ const prep = (() => {
     render();
   }
   function panel(title,body){
-    shell('prep');
+    shell('prep',day);
     app.innerHTML='<section class="panel prep-panel"><button class="back" onclick="home()">← 첫 화면으로</button><p class="prep-kicker">12월 '+day+'일 예습</p><h1>'+esc(title)+'</h1><div id="prep-body"></div></section>';
     document.querySelector('#prep-body').innerHTML=body();
   }
