@@ -25,3 +25,5 @@ body>nav button{min-height:46px;touch-action:manipulation}
 .quiz-line b{flex:none;border-radius:6px;padding:2px 7px;background:#71420a;color:white;font-size:.83rem}
 .quiz-none{display:block;margin-top:10px;color:#5f675f}
 @media(min-width:760px){.course-brief{display:grid;grid-template-columns:178px 1fr}.brief-head{align-items:center;border-bottom:0;border-right:1px solid #d4dfca}}
+.due-list .task-guide{min-height:40px;background:transparent;border:0;text-decoration:underline;text-underline-offset:3px;color:#285640;font-size:.86rem;padding:5px 0}
+.task-instruction{font-size:.9rem;color:#405746}
