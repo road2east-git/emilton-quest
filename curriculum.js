@@ -71,7 +71,7 @@ const course = (() => {
       d.classes.map(c=>'<section class="lesson-card"><small class="course-label">'+c.subject+'</small><h3>'+esc(c.title)+'</h3><p>'+esc(c.activity)+'</p><div class="book-row">'+c.books.map(b=>'<div>'+image(b)+'<span>'+esc(books[b][1])+'<small>'+books[b][0]+'</small></span></div>').join('')+'</div>'+(c.quiz?'<div class="quiz-line"><b>퀴즈</b><span>'+esc(c.quiz)+'</span></div>':'<small class="quiz-none">예정된 퀴즈 없음</small>')+'</section>').join('')+
       (d.week===5?'<p class="date-note">원본의 월 표기는 November입니다. 날짜와 요일에 따라 12월 5주차로 표시했습니다.</p>':'');
   }
-  function open(){shell('curriculum');selected=(next()||curriculumDays.at(-1)).day;app.innerHTML='<div class="course-return"><button type="button" onclick="home()">← 첫 화면으로</button></div><div id="course-detail"></div>';refresh()}
+  function open(day){shell('curriculum');selected=(curriculumDays.find(x=>x.day===day)||next()||curriculumDays.at(-1)).day;app.innerHTML='<div class="course-return"><button type="button" onclick="home()">← 첫 화면으로</button></div><div id="course-detail"></div>';refresh()}
   function refresh(){
     if(view==='home'){const el=document.querySelector('#course-home');if(el)el.innerHTML=summary()}
     if(view==='curriculum')document.getElementById('course-detail').innerHTML=detail();
@@ -81,5 +81,5 @@ const course = (() => {
   function tick(){const current=today();if(current!==lastDate){lastDate=current;if(view==="home")home();else refresh()}}
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
   setInterval(tick,60000);
-  return {summary,open,refresh};
+  return {summary,open,refresh,next,label};
 })();

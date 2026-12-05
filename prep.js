@@ -28,14 +28,30 @@ const prep = (() => {
   const titles={8:'Cloudette 이야기 탐험',10:'Cloudette 토론과 글감'};
   const words=()=>day===8?cloudWords:units[6].words;
   const current=()=>state.prep[day];
-  function nextDay(){
-    const d=curriculumDays.find(x=>'2026-12-'+String(x.day).padStart(2,'0')>=dateKey());
-    return d&&titles[d.day]?d.day:null;
+  const pickKey='egg-island-prep-date';
+  function chosenDay(){
+    const saved=sessionStorage.getItem(pickKey);
+    const match=curriculumDays.find(d=>saved===dateKey()+'/'+d.day);
+    return (match||course.next()||curriculumDays.at(-1)).day;
+  }
+  function homeAction(d){
+    return entry(d)||'<p class="prep-date">이 날짜의 예습은 준비 중이에요.</p><button class="primary" onclick="course.open('+d+')">이날 수업과 숙제 보기　→</button>';
+  }
+  function homePicker(){
+    const d=chosenDay();
+    const options=curriculumDays.map(x=>'<option value="'+x.day+'" '+(x.day===d?'selected':'')+'>'+course.label(x)+'</option>').join('');
+    return '<label class="prep-picker">예습할 등원일<select id="prep-date" onchange="prep.choose(this.value)">'+options+'</select></label><div id="prep-action" aria-live="polite">'+homeAction(d)+'</div>';
+  }
+  function choose(value){
+    const d=Number(value);
+    if(!curriculumDays.some(x=>x.day===d))return;
+    sessionStorage.setItem(pickKey,dateKey()+'/'+d);
+    document.querySelector('#prep-action').innerHTML=homeAction(d);
   }
   function entry(d){
     if(!titles[d])return '';
     const p=state.prep?.[d];
-    return '<button class="primary" onclick="prep.open('+d+')">'+(p?.phase==='done'?'완료한 예습 보기':p?'예습 이어하기':'다음 수업 예습 시작')+'　▶</button><small class="prep-date">12월 '+d+'일 '+titles[d]+'</small>';
+    return '<button class="primary" onclick="prep.open('+d+')">'+(p?.phase==='done'?'완료한 예습 보기':p?'예습 이어하기':'이날 예습 시작')+'　▶</button><small class="prep-date">12월 '+d+'일 '+titles[d]+'</small>';
   }
   function open(d){
     if(!titles[d])return;
@@ -104,5 +120,5 @@ const prep = (() => {
     panel('🏆 예습 완료',()=>'<p>12월 '+day+'일 수업을 준비했어요.</p>'+(day===10?'<p>내가 고른 장면: '+esc(p.idea)+'</p><p>내 생각: '+esc(p.reason)+'</p>':'')+'<p>종이책 숙제를 마치면 커리큘럼에서 직접 체크해요.</p>');
     action('첫 화면으로',home);
   }
-  return {entry,nextDay,open};
+  return {entry,homePicker,choose,open};
 })();
