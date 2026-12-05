@@ -24,8 +24,27 @@ const prepScenes = [
 ];
 
 const prep = (() => {
-  let day;
-  const titles={8:'Cloudette 이야기 탐험',10:'Cloudette 토론과 글감'};
+  let day, grammarVisit;
+  const frameGloss={at:'~에',first:'처음',later:'나중에',i:'나는',can:'~할 수 있어요',prepare:'준비해요',by:'~하는 방법으로',use:'사용해요',this:'이',word:'단어',when:'~할 때',my:'나의',advice:'조언',is:'~이에요',because:'왜냐하면',the:'그',picture:'그림 또는 상상해요',shows:'보여줘요',now:'이제',stanley:'스탠리',think:'생각해요',he:'그가',felt:'느꼈어요',words:'표현들',make:'~하게 해요',me:'나를',imagine:'상상해요',his:'그의',plan:'계획',remember:'기억해요',problem:'문제',changes:'달라져요',recommend:'추천해요',book:'책'};
+  function frameWords(s,p){
+    const tokens=s.frame.split(' ');
+    return tokens.map((en,i)=>{
+      if(en==='…')return en;
+      return '<button class="token" data-frame="'+i+'">'+esc(en)+'</button>';
+    }).join(' ')+' '+hint('문장 뜻',s.translation);
+  }
+  function saveFrameWord(s,p,i){
+    const en=s.frame.split(' ')[i],ko=frameGloss[en.toLowerCase()],book=s.title,date=dateKey();
+    const notes=state.prepNotes||=[];
+    if(!notes.some(n=>n.date===date&&n.day===day&&n.line===p.step&&n.en===en)){
+      notes.unshift({en,ko,date,day,line:p.step,book});save();
+    }
+    meaning(en,ko);
+  }
+  function grammarBack(i){
+    return grammarVisit?.unit===i?'<button class="back" onclick="prep.open('+grammarVisit.day+')">← 이날 예습으로</button>':'';
+  }
+  const titles={8:'Cloudette 이야기 탐험',10:'Cloudette 토론과 글감',...Object.fromEntries(Object.entries(latePrep).map(([d,l])=>[d,l.title]))};
   const words=()=>day===8?cloudWords:units[6].words;
   const current=()=>state.prep[day];
   const pickKey='egg-island-prep-date';
@@ -55,7 +74,11 @@ const prep = (() => {
   }
   function open(d){
     if(!titles[d])return;
-    day=d;state.prep||={};
+    day=d;grammarVisit=null;state.prep||={};
+    sessionStorage.setItem(pickKey,dateKey()+'/'+day);
+    if(latePrep[d]&&!state.prep[d]){
+      state.prep[d]={phase:'missions',step:0,pos:0,route:[],drafts:{},miss:[]};save();
+    }
     if(!state.prep[d]){
       const indices=words().map((_,i)=>i);
       const deck=[...shuffled(indices).map(i=>({i,blank:false})),...shuffled(indices).map(i=>({i,blank:true}))];
@@ -107,8 +130,46 @@ const prep = (() => {
     for(const k of ['idea','reason'])document.querySelector('#prep-'+k).oninput=e=>{p[k]=e.target.value;save()};
     action('내 글감으로 예습 마치기',()=>{for(const k of ['idea','reason'])if(!p[k].trim()){document.querySelector('#prep-'+k).focus();return}advance('done')});
   }
+  function nextMission(){
+    const p=current();p.step++;p.route=[];p.pos=0;p.miss=[];
+    if(p.step===latePrep[day].steps.length){state.stars+=3;advance('done')}
+    else{save();render()}
+  }
+  function mission(){
+    const p=current(),steps=latePrep[day].steps,s=steps[p.step];
+    const info=()=>'<p class="prep-kicker">미션 '+(p.step+1)+' / '+steps.length+'</p><p>'+esc(s.range)+'</p>';
+    if(s.type==='words'){
+      if(!p.route.length){p.route=shuffled(s.words.map((_,i)=>i));save()}
+      const index=p.route[p.pos],w=s.words[index];
+      const reverse=p.pos>=s.words.length?!s.reverse:s.reverse;
+      panel(s.title,()=>info()+bar(p.pos,p.route.length)+'<p>'+(p.pos+1)+' / '+p.route.length+'</p><div class="big">'+hint(w[reverse?1:0],w[reverse?0:1])+'</div><p>짝이 되는 '+(reverse?'영어 단어':'뜻')+'를 골라요.</p><div id="answers"></div><div id="fb" aria-live="polite"></div>');
+      const opts=shuffled([w,...shuffled(s.words.filter(x=>x!==w)).slice(0,2)]);
+      quizOptions(opts.map(x=>reverse?[x[0],x[1]]:[x[1],null]),opts.indexOf(w),w[0]+'는 '+w[1]+'라는 뜻이에요. '+w[3],()=>{
+        p.pos++;
+        if(p.pos===p.route.length&&p.miss.length){p.route.push(...shuffled(p.miss));p.miss=[]}
+        if(p.pos===p.route.length)nextMission();else{save();render()}
+      },()=>{if(!p.miss.includes(index)){p.miss.push(index);save()}},[w[2],w[3]]);
+      return;
+    }
+    if(s.type==='grammar'){
+      panel(s.title,()=>info()+'<p>'+esc(s.question)+'</p><div id="answers"></div><div id="fb" aria-live="polite"></div>');
+      const opts=shuffled(s.options);
+      quizOptions(opts,opts.indexOf(s.options[s.answer]),s.why,nextMission,()=>{});
+      const available=day===29?[17,18,19,20]:[s.unit];
+      for(const unit of available){
+        const link=document.createElement('button');link.className='minor';link.textContent=unit+'단원 그림 연습';link.onclick=()=>{grammarVisit={day,unit:unit-1};grammar(unit-1)};document.querySelector('#prep-body').append(link);
+      }
+      return;
+    }
+    panel(s.title,()=>info()+'<p>'+esc(s.instruction)+'</p><div>'+frameWords(s,p)+'</div><label>'+esc(s.prompt)+'<input id="mission-draft" maxlength="180" value="'+esc(p.drafts[p.step]||'')+'"></label><p>한국어나 영어로 내 생각을 남겨요.</p>');
+    document.querySelectorAll('[data-frame]').forEach(b=>b.onclick=()=>saveFrameWord(s,p,Number(b.dataset.frame)));
+    const field=document.querySelector('#mission-draft');
+    field.oninput=()=>{p.drafts[p.step]=field.value;save()};
+    action('글감 저장하고 다음으로',()=>{if(!field.value.trim()){field.focus();return}nextMission()});
+  }
   function render(){
     const p=current();
+    if(p.phase==='missions')return mission();
     if(p.phase==='words')return wordMission();
     if(p.phase==='read')return readScene();
     if(p.phase==='plot')return plot();
@@ -117,8 +178,8 @@ const prep = (() => {
       panel('🥚 단어 알을 발견했어요!',()=>'<p>단어 퀘스트를 마쳤어요. 알을 열어 다음 미션으로 가요.</p>');
       action('알 열기',()=>{state.stars+=3;advance(day===8?'read':'discuss')});return;
     }
-    panel('🏆 예습 완료',()=>'<p>12월 '+day+'일 수업을 준비했어요.</p>'+(day===10?'<p>내가 고른 장면: '+esc(p.idea)+'</p><p>내 생각: '+esc(p.reason)+'</p>':'')+'<p>종이책 숙제를 마치면 커리큘럼에서 직접 체크해요.</p>');
+    panel('🏆 예습 완료',()=>'<p>12월 '+day+'일 수업을 준비했어요.</p>'+(day===10?'<p>내가 고른 장면: '+esc(p.idea)+'</p><p>내 생각: '+esc(p.reason)+'</p>':'')+(latePrep[day]?latePrep[day].steps.map((s,i)=>p.drafts[i]?'<p><b>'+esc(s.prompt)+'</b><br>'+esc(p.drafts[i])+'</p>':'').join(''):'')+'<p>종이책 숙제를 마치면 커리큘럼에서 직접 체크해요.</p>');
     action('첫 화면으로',home);
   }
-  return {entry,homePicker,choose,open};
+  return {entry,homePicker,choose,open,grammarBack};
 })();

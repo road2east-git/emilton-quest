@@ -17,7 +17,7 @@ function grammar(i) {
   if(!p.route){p.route=shuffled(lesson.scenes.map((_,j)=>j));save()}
   if(p.done)return grammarReward(i);
   const stage=p.pos;
-  app.innerHTML='<section class="panel grammar-panel"><button class="back" onclick="listGrammar()">‹ 문법 놀이터</button><small class="grammar-status">　'+(i+1)+'단원, '+grammarPhases[stage]+'</small><h1>'+esc(lesson.mission)+'</h1>'+bar(stage,4)+'<div id="activity"></div><div id="gFeedback" class="grammar-feedback" aria-live="polite"></div><div id="gNext"></div></section>';
+  app.innerHTML='<section class="panel grammar-panel">'+prep.grammarBack(i)+'<button class="back" onclick="listGrammar()">‹ 문법 놀이터</button><small class="grammar-status">　'+(i+1)+'단원, '+grammarPhases[stage]+'</small><h1>'+esc(lesson.mission)+'</h1>'+bar(stage,4)+'<div id="activity"></div><div id="gFeedback" class="grammar-feedback" aria-live="polite"></div><div id="gNext"></div></section>';
   if(stage===0) return grammarExplore(i,p.seen?.at(-1)??0);
   if(stage===3) return grammarBuild(i);
   grammarMatch(i,stage);
@@ -108,7 +108,7 @@ function grammarBuild(i) {
 }
 function grammarReward(i) {
   const lesson=grammarLessons[i];
-  app.innerHTML='<section class="panel grammar-panel"><span class="grammar-star">'+grammarStickers[i]+'</span><h1>'+esc(lesson.mission)+' 완료!</h1><p>탐험 스티커를 모았어요. 첫 완료 보상은 별 5개예요.</p><div id="bonus"></div><div class="grammar-actions"><button class="primary" onclick="listGrammar()">단원 지도</button><button class="minor" id="practice">다시 연습</button></div></section>';
+  app.innerHTML='<section class="panel grammar-panel">'+prep.grammarBack(i)+'<span class="grammar-star">'+grammarStickers[i]+'</span><h1>'+esc(lesson.mission)+' 완료!</h1><p>탐험 스티커를 모았어요. 첫 완료 보상은 별 5개예요.</p><div id="bonus"></div><div class="grammar-actions"><button class="primary" onclick="listGrammar()">단원 지도</button><button class="minor" id="practice">다시 연습</button></div></section>';
   document.querySelector('#practice').onclick=()=>{const p=prog('g',i);p.pos=0;p.done=false;p.seen=[];delete p.route;save();grammar(i)};
   if(i===19)grammarHide();
   if(i===17)grammarRecruit(i);
