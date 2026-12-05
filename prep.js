@@ -69,9 +69,10 @@ const prep = (() => {
     document.querySelector('#prep-action').innerHTML=homeAction(d);
   }
   function entry(d){
-    if(!titles[d])return '';
+    const books=myBook.entries(d);
+    if(!titles[d])return books;
     const p=state.prep?.[d];
-    return '<button class="primary" onclick="prep.open('+d+')">'+(p?.phase==='done'?'완료한 예습 보기':p?'예습 이어하기':'이날 예습 시작')+'　▶</button><small class="prep-date">12월 '+d+'일 '+titles[d]+'</small>';
+    return books+'<button class="primary" onclick="prep.open('+d+')">'+(p?.phase==='done'?'완료한 예습 보기':p?'예습 이어하기':'수업 활동 연습')+'　▶</button><small class="prep-date">12월 '+d+'일 '+titles[d]+'</small>';
   }
   function open(d){
     if(!titles[d])return;

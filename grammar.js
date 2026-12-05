@@ -9,7 +9,7 @@ function listGrammar() {
     const status = p?.done ? '★ 스티커 획득, 다시 놀기' : p ? (p.awarded?'★ ':'')+grammarPhases[p.pos]+' 이어하기' : '탐험 시작';
     return '<button onclick="grammar('+i+')"><small>'+ (i+1)+'단원, 교재 '+grammarPages[i]+'쪽</small><strong>'+esc(lesson.mission)+'</strong>'+esc(lesson.name)+'<small>'+status+'</small></button>';
   });
-  app.innerHTML = '<h1>🧩 문법 놀이터</h1><p>학원에서 배울 단원을 골라요.</p><div class="grammar-menu">'+cards.join('')+'</div>';
+  app.innerHTML = '<h1>Grammar Now 1</h1><p>단원을 골라 그림으로 문법을 살펴보고 문장을 조립해요.</p><div class="grammar-menu">'+cards.join('')+'</div>';
 }
 function grammar(i) {
   start('g',i);

@@ -1,0 +1,22 @@
+.book-choice,.book-link,.book-turn button,.book-select select {background:white;color:#23473d;border:1px solid #bdcec4;border-radius:12px;font:inherit;padding:10px 14px;min-height:44px}
+.book-choice,.book-link {width:100%;text-align:left;margin-bottom:7px}
+.book-choice {display:grid;grid-template-columns:1fr auto;gap:5px}
+.book-choice small {grid-column:1/-1;color:#4f695f}
+.book-choice strong {font-size:1.08rem}
+.book-choice span {font-size:.85rem}
+.book-menu h2,.book-reader h2 {margin:26px 0 12px;font-size:1.15rem}
+.book-link {background:#eef7ef;font-weight:700}
+.book-text {white-space:pre-wrap;font:1.35rem/1.95 Georgia,serif;color:#253a32;margin:16px 0 24px;border-left:3px solid #e3be69;padding-left:14px}
+button.book-word {display:inline;background:transparent;border:0;border-radius:3px;padding:0;margin:0;font:inherit;color:inherit;box-shadow:none;cursor:pointer}
+.book-word:hover,.book-word:focus-visible {background:#fce5a9}
+.book-reader details {margin:14px 0}
+.book-reader summary {padding:10px 0;cursor:pointer;font-weight:650}
+.book-turn {display:flex;gap:12px;justify-content:space-between;border-bottom:1px solid #cbd9d0;padding-bottom:18px}
+.book-turn button:disabled {opacity:.4}
+.book-glossary {margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}
+.book-glossary div {background:#f2f6ed;border-radius:8px;padding:8px 12px}
+.book-glossary dt {font-weight:700;color:#284d3f}
+.book-glossary dd {margin:3px 0 0;font-size:.91rem}
+.book-select {font-weight:700}
+.book-hint {font-size:.88rem;color:#506258}
+.card .book-cover {width:49px;height:61px;object-fit:contain;flex:none}

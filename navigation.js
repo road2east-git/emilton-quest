@@ -21,6 +21,7 @@ const appNavigation = (() => {
       const { section, item } = screen;
       switch (section) {
         case 'curriculum': course.open(item); break;
+        case 'mybook': myBook.open(item); break;
         case 'prep': prep.open(item); break;
         case 'v': item === null ? listV() : vocab(item); break;
         case 'r': item === null ? listR() : read(item); break;
