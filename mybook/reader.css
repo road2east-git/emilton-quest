@@ -20,3 +20,11 @@ button.book-word {display:inline;background:transparent;border:0;border-radius:3
 .book-select {font-weight:700}
 .book-hint {font-size:.88rem;color:#506258}
 .card .book-cover {width:49px;height:61px;object-fit:contain;flex:none}
+
+.book-schedule {margin:14px 0 24px;padding:16px;background:#f5f8f2;border:1px solid #bdcec4;border-radius:16px}
+.book-schedule h2 {margin:0 0 12px;font-size:1.2rem}
+.book-day {max-width:100%;min-height:44px;margin-left:6px;padding:6px;background:white;color:#23473d;border:1px solid #9db6a7;border-radius:8px;font:inherit}
+.book-agenda h3 {font-size:1rem;margin:16px 0 4px}
+.book-agenda ul {margin:0;padding-left:20px}
+.book-agenda li {margin:4px 0}
+.book-agenda .book-link {margin:9px 0 0}

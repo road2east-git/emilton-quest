@@ -17,6 +17,7 @@ function listGrammar() {
     return '<button onclick="grammar('+i+')"><small>'+ (i+1)+'단원, 교재 '+grammarPages[i]+'쪽</small><strong>'+esc(grammarTitles[i])+'</strong>'+esc(lesson.name)+'<small>'+status+'</small></button>';
   });
   app.innerHTML = '<h1>Grammar Now 1</h1><p>단원을 골라 그림으로 문법을 살펴보고 문장을 조립해요.</p><button class="book-link" onclick="whLesson.open()">별첨　의문사 7개와 선 긋기　›</button>'+[[0,5,'Nouns'],[5,9,'The Verb Be'],[9,12,'Demonstratives & Others'],[12,16,'Verbs'],[16,20,'Helping Verbs & Others']].map(([start,end,title])=>'<h2>'+esc(title)+'</h2><div class="grammar-menu">'+cards.slice(start,end).join('')+'</div>').join('');
+  bookSchedule('grammar');
 }
 function grammar(i) {
   start('g',i);

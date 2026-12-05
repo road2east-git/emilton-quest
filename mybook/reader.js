@@ -11,9 +11,10 @@ const myBook = (() => {
           return '<button class="book-choice" onclick="myBook.open('+id+')"><small>Lesson '+(id+1)+'</small><strong>'+esc(book.title)+'</strong><span>'+book.start+'–'+(book.start+book.pages.length-1)+'쪽　›</span></button>';
         }).join('')).join('') + '</section>';
   }
-  function entries(day) {
+  function entries(day, book) {
     const links = new Set();
     for (const cls of curriculumDays.find(row => row.day === day)?.classes || []) {
+      if (book && !cls.books.includes(book)) continue;
       const match = cls.title.match(/(?:Unit|Lesson) (\d+)(?:[–-](\d+))?/);
       if (!match) continue;
       const first = Number(match[1]), last = Number(match[2] || first);

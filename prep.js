@@ -183,5 +183,5 @@ const prep = (() => {
     panel('🏆 예습 완료',()=>'<p>12월 '+day+'일 수업을 준비했어요.</p>'+(day===10?'<p>내가 고른 장면: '+esc(p.idea)+'</p><p>내 생각: '+esc(p.reason)+'</p>':'')+(latePrep[day]?latePrep[day].steps.map((s,i)=>p.drafts[i]?'<p><b>'+esc(s.prompt)+'</b><br>'+esc(p.drafts[i])+'</p>':'').join(''):'')+'<p>종이책 숙제를 마치면 커리큘럼에서 직접 체크해요.</p>');
     action('첫 화면으로',home);
   }
-  return {entry,homePicker,choose,open,grammarBack};
+  return {entry,homePicker,choose,open,grammarBack,chosenDay};
 })();
