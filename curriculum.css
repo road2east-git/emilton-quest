@@ -27,3 +27,8 @@ body>nav button{min-height:46px;touch-action:manipulation}
 @media(min-width:760px){.course-brief{display:grid;grid-template-columns:178px 1fr}.brief-head{align-items:center;border-bottom:0;border-right:1px solid #d4dfca}}
 .due-list .task-guide{min-height:40px;background:transparent;border:0;text-decoration:underline;text-underline-offset:3px;color:#285640;font-size:.86rem;padding:5px 0}
 .task-instruction{font-size:.9rem;color:#405746}
+.prep-date{display:block;margin:8px 0;color:inherit}
+.course-head .primary{display:block;margin-top:16px}
+.prep-panel label{display:block;font-weight:700;margin:12px 0}
+.prep-panel input{display:block;width:100%;margin-top:5px;padding:12px;font:inherit;border:1px solid #789783;border-radius:10px}
+.prep-kicker{margin:14px 0 2px;color:#40604d;font-weight:700}

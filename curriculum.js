@@ -66,7 +66,7 @@ const course = (() => {
   }
   function detail(){
     const d=curriculumDays.find(x=>x.day===selected);
-    return '<div class="course-head"><small class="course-label">2026년 12월</small><h1>커리큘럼</h1><label>등원일 <select id="class-date">'+curriculumDays.map(x=>'<option value="'+x.day+'" '+(selected===x.day?'selected':'')+'>'+label(x)+'</option>').join('')+'</select></label></div>'+
+    return '<div class="course-head"><small class="course-label">2026년 12월</small><h1>커리큘럼</h1><label>등원일 <select id="class-date">'+curriculumDays.map(x=>'<option value="'+x.day+'" '+(selected===x.day?'selected':'')+'>'+label(x)+'</option>').join('')+'</select></label>'+prep.entry(d.day)+'</div>'+
       '<section class="due-box"><small class="course-label">'+label(d)+'</small><h2>당일 제출할 숙제와 준비물</h2><p class="task-instruction">숙제는 실제 책에서 하고, 다 마치면 항목을 눌러 ‘숙제 끝’으로 바꿔요.</p>'+checklist(d)+toolsBar()+'</section><h2>수업과 교재, 퀴즈</h2>'+
       d.classes.map(c=>'<section class="lesson-card"><small class="course-label">'+c.subject+'</small><h3>'+esc(c.title)+'</h3><p>'+esc(c.activity)+'</p><div class="book-row">'+c.books.map(b=>'<div>'+image(b)+'<span>'+esc(books[b][1])+'<small>'+books[b][0]+'</small></span></div>').join('')+'</div>'+(c.quiz?'<div class="quiz-line"><b>퀴즈</b><span>'+esc(c.quiz)+'</span></div>':'<small class="quiz-none">예정된 퀴즈 없음</small>')+'</section>').join('')+
       (d.week===5?'<p class="date-note">원본의 월 표기는 November입니다. 날짜와 요일에 따라 12월 5주차로 표시했습니다.</p>':'');
@@ -78,7 +78,7 @@ const course = (() => {
   }
   document.addEventListener('change',e=>{if(e.target.id==='class-date'){selected=Number(e.target.value);refresh()}});
   document.addEventListener('click',e=>{const help=e.target.closest('[data-guide]');if(help){showGuide(help.dataset.guide);return}const btn=e.target.closest('[data-task]');if(btn&&!btn.disabled)homework.toggle(btn.dataset.task,btn.dataset.initial==="true")});
-  function tick(){const current=today();if(current!==lastDate){lastDate=current;refresh()}}
+  function tick(){const current=today();if(current!==lastDate){lastDate=current;if(view==="home")home();else refresh()}}
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
   setInterval(tick,60000);
   return {summary,open,refresh};
