@@ -18,6 +18,15 @@ function grammarArt(unitNumber, sceneIndex, scene, transfer = false) {
       '<span class="ga-shadow"></span><span class="ga-feet"></span>' +
       furniture + subject + '</div></div>';
   }
+  if (Number(unitNumber) === 9) {
+    const person = sceneIndex < 2;
+    const revealed = sceneIndex % 2 === 1;
+    const prop = person
+      ? '<span class="stage-person">👧</span><i class="drape left"></i><i class="drape right"></i>'
+      : '<span class="stage-bag">🎒</span>' + (revealed ? '<span class="stage-torch">🔦</span>' : '');
+    return '<div class="interview-set '+(revealed?'revealed':'hidden-prop')+'" role="img" aria-label="'+escapeText(scene.caption)+'"><div aria-hidden="true">'+prop+
+      (revealed && person?'<b class="stage-tag">Mina</b>':revealed?'':'<b class="stage-question">?</b>')+'</div></div>';
+  }
   const art = String(scene?.art ?? '');
   const caption = escapeText(scene?.caption ?? art);
   const group = Number(unitNumber) <= 5 ? 'forest' : Number(unitNumber) <= 9 ? 'violet' :

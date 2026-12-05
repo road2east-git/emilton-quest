@@ -84,5 +84,5 @@ const course = (() => {
   function tick(){const current=today();if(current!==lastDate){lastDate=current;if(view==="home")home();else refresh()}}
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
   setInterval(tick,60000);
-  return {summary,open,refresh,next,label,bookTitle: key => books[key][1]};
+  return {summary,open,refresh,next,label,date,bookTitle: key => books[key][1]};
 })();

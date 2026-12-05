@@ -9,7 +9,7 @@ const sheetSync = (() => {
   function message(text){
     status=text;
     const button=document.querySelector('#syncStatus');
-    if(button)button.textContent='☁ '+text;
+    if(button){button.textContent='☁ '+text;button.title=text;button.setAttribute('aria-label','학습 기록: '+text)}
     const live=document.querySelector('#syncMessage');
     if(live)live.textContent=text;
   }

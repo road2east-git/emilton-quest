@@ -8,7 +8,7 @@ const myBook = (() => {
       groups.map((name, group) => '<h2>Module ' + (5 + group) + '　' + name + '</h2>' +
         bookLessons.slice(group * 4, group * 4 + 4).map((book, index) => {
           const id = group * 4 + index;
-          return '<button class="book-choice" onclick="myBook.open('+id+')"><small>Lesson '+(id+1)+'</small><strong>'+esc(book.title)+'</strong><span>'+book.start+'–'+(book.start+book.pages.length-1)+'쪽　›</span></button>';
+          return '<button class="book-choice" onclick="myBook.open('+id+')"><small>Lesson '+(id+1)+lessonDates('reading',id+1)+'</small><strong>'+esc(book.title)+'</strong><span>'+book.start+'–'+(book.start+book.pages.length-1)+'쪽　›</span></button>';
         }).join('')).join('') + '</section>';
   }
   function entries(day, book) {
