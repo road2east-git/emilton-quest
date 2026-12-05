@@ -2,14 +2,21 @@ window.grammarLessons = [];
 const grammarPhases = ['그림 실험', '그림에 맞는 영어', '영어에 맞는 그림', '문장 조립'];
 const grammarStickers = Array.from('🍎📦🔎🐶🎤🎭🪄🎟️🎁🔭🏪🎒🗺️🗓️🕵️🧺🤖🐧🎨🥚'.replaceAll('️',''));
 const grammarPages = [8,12,16,20,24,32,36,40,44,52,56,60,68,72,76,80,88,92,96,100];
+const grammarTitles = [
+  'A/An + Nouns','Plural Nouns','A/An vs. The','Proper Nouns','Subject Pronouns',
+  'The Verb Be: Positive','The Verb Be: Negative','The Verb Be: Yes/No Questions','The Verb Be: Wh- Questions',
+  'This vs. That: Positive & Negative','This vs. That: Yes/No Questions','Possessives',
+  'Have/Has: Positive & Negative','Verbs: Positive & Negative','Verbs: Yes/No Questions','Verbs: Wh- Questions',
+  'Can (Ability): Positive & Negative','Can (Ability): Yes/No Questions','Adjectives','Prepositions of Place'
+];
 function listGrammar() {
   shell('g');
   const cards = grammarLessons.map((lesson,i) => {
     const p = state.g[i];
     const status = p?.done ? '★ 스티커 획득, 다시 놀기' : p ? (p.awarded?'★ ':'')+grammarPhases[p.pos]+' 이어하기' : '탐험 시작';
-    return '<button onclick="grammar('+i+')"><small>'+ (i+1)+'단원, 교재 '+grammarPages[i]+'쪽</small><strong>'+esc(lesson.mission)+'</strong>'+esc(lesson.name)+'<small>'+status+'</small></button>';
+    return '<button onclick="grammar('+i+')"><small>'+ (i+1)+'단원, 교재 '+grammarPages[i]+'쪽</small><strong>'+esc(grammarTitles[i])+'</strong>'+esc(lesson.name)+'<small>'+status+'</small></button>';
   });
-  app.innerHTML = '<h1>Grammar Now 1</h1><p>단원을 골라 그림으로 문법을 살펴보고 문장을 조립해요.</p><div class="grammar-menu">'+cards.join('')+'</div>';
+  app.innerHTML = '<h1>Grammar Now 1</h1><p>단원을 골라 그림으로 문법을 살펴보고 문장을 조립해요.</p><button class="book-link" onclick="whLesson.open()">별첨　의문사 7개와 선 긋기　›</button>'+[[0,5,'Nouns'],[5,9,'The Verb Be'],[9,12,'Demonstratives & Others'],[12,16,'Verbs'],[16,20,'Helping Verbs & Others']].map(([start,end,title])=>'<h2>'+esc(title)+'</h2><div class="grammar-menu">'+cards.slice(start,end).join('')+'</div>').join('');
 }
 function grammar(i) {
   start('g',i);
@@ -17,7 +24,7 @@ function grammar(i) {
   if(!p.route){p.route=shuffled(lesson.scenes.map((_,j)=>j));save()}
   if(p.done)return grammarReward(i);
   const stage=p.pos;
-  app.innerHTML='<section class="panel grammar-panel">'+prep.grammarBack(i)+'<button class="back" onclick="listGrammar()">‹ 문법 놀이터</button><small class="grammar-status">　'+(i+1)+'단원, '+grammarPhases[stage]+'</small><h1>'+esc(lesson.mission)+'</h1>'+bar(stage,4)+'<div id="activity"></div><div id="gFeedback" class="grammar-feedback" aria-live="polite"></div><div id="gNext"></div></section>';
+  app.innerHTML='<section class="panel grammar-panel">'+prep.grammarBack(i)+'<button class="back" onclick="listGrammar()">‹ 문법 놀이터</button><small class="grammar-status">　'+(i+1)+'단원　'+esc(grammarTitles[i])+' / '+grammarPhases[stage]+'</small><h1>'+esc(lesson.mission)+'</h1>'+bar(stage,4)+'<div id="activity"></div><div id="gFeedback" class="grammar-feedback" aria-live="polite"></div><div id="gNext"></div></section>';
   if(stage===0) return grammarExplore(i,p.seen?.at(-1)??0);
   if(stage===3) return grammarBuild(i);
   grammarMatch(i,stage);

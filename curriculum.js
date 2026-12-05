@@ -66,10 +66,13 @@ const course = (() => {
   }
   function detail(){
     const d=curriculumDays.find(x=>x.day===selected);
-    return '<div class="course-head"><small class="course-label">2026년 12월</small><h1>커리큘럼</h1><label>등원일 <select id="class-date">'+curriculumDays.map(x=>'<option value="'+x.day+'" '+(selected===x.day?'selected':'')+'>'+label(x)+'</option>').join('')+'</select></label>'+prep.entry(d.day)+'</div>'+
-      '<section class="due-box"><small class="course-label">'+label(d)+'</small><h2>당일 제출할 숙제와 준비물</h2><p class="task-instruction">숙제는 실제 책에서 하고, 다 마치면 항목을 눌러 ‘숙제 끝’으로 바꿔요.</p>'+checklist(d)+toolsBar()+'</section><h2>수업과 교재, 퀴즈</h2>'+
-      d.classes.map(c=>'<section class="lesson-card"><small class="course-label">'+c.subject+'</small><h3>'+esc(c.title)+'</h3><p>'+esc(c.activity)+'</p><div class="book-row">'+c.books.map(b=>'<div>'+image(b)+'<span>'+esc(books[b][1])+'<small>'+books[b][0]+'</small></span></div>').join('')+'</div>'+(c.quiz?'<div class="quiz-line"><b>퀴즈</b><span>'+esc(c.quiz)+'</span></div>':'<small class="quiz-none">예정된 퀴즈 없음</small>')+'</section>').join('')+
-      (d.week===5?'<p class="date-note">원본의 월 표기는 November입니다. 날짜와 요일에 따라 12월 5주차로 표시했습니다.</p>':'');
+    return '<div class="course-head"><small class="course-label">2026년 12월</small><h1>커리큘럼</h1><label>등원일 <select id="class-date">'+curriculumDays.map(x=>'<option value="'+x.day+'" '+(selected===x.day?'selected':'')+'>'+label(x)+'</option>').join('')+'</select></label></div>'+
+      '<section aria-labelledby="classes-title"><h2 id="classes-title">당일 수업</h2>'+
+      d.classes.map(c=>'<article class="lesson-card"><h3>'+esc(c.title)+'</h3><p>'+esc(c.activity)+'</p><div class="book-row">'+c.books.map(b=>'<div>'+image(b)+'<span>'+esc(books[b][1])+'</span></div>').join('')+'</div></article>').join('')+'</section>'+
+      '<section aria-labelledby="quizzes-title"><h2 id="quizzes-title">당일 퀴즈</h2>'+
+      (d.classes.filter(c=>c.quiz).map(c=>'<p class="quiz-line">'+esc(c.quiz)+'</p>').join('')||'<p>일정표에 기재된 퀴즈가 없어요.</p>')+'</section>'+
+      '<section class="due-box" aria-labelledby="due-title"><h2 id="due-title">당일 제출할 숙제와 준비물</h2><p class="task-instruction">숙제는 실제 책에 해요.</p>'+checklist(d)+toolsBar()+'</section>'+
+      (d.week===5?'<p class="date-note">원본의 월 표기는 November입니다. 날짜와 요일에 따라 12월 5주차로 표시했습니다.</p>':'')+'<section><h2>이날의 예습</h2>'+prep.entry(d.day)+'</section>';
   }
   function open(day){selected=(curriculumDays.find(x=>x.day===day)||next()||curriculumDays.at(-1)).day;shell('curriculum',selected);app.innerHTML='<div class="course-return"><button type="button" onclick="home()">← 첫 화면으로</button></div><div id="course-detail"></div>';refresh()}
   function refresh(){
