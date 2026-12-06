@@ -65,6 +65,43 @@ const notebook = (() => {
     shell('notes',null,'word-review');
     card();
   }
+  function attachCover(label) {
+    const cover = app.querySelector('#flip-card'), answer = app.querySelector('#card-answer');
+    let opened = false, gesture = null, skipClick = false;
+    const travel = () => Math.max(1,cover.offsetHeight - 44);
+    function settle(value) {
+      opened = value;
+      cover.style.removeProperty('transform');
+      cover.classList.toggle('lowered',value);
+      cover.setAttribute('aria-expanded',String(value));
+      answer.setAttribute('aria-hidden',String(!value));
+      cover.textContent = value ? '↑ 다시 가리기' : '↓ '+label;
+    }
+    settle(false);
+    cover.onpointerdown = e => {
+      if (!e.isPrimary || e.button !== 0) return;
+      skipClick = false;
+      gesture = {id:e.pointerId, y:e.clientY, offset:opened ? travel() : 0};
+      cover.setPointerCapture(e.pointerId);
+    };
+    cover.onpointermove = e => {
+      if (gesture?.id !== e.pointerId) return;
+      const dy = e.clientY - gesture.y;
+      if (!skipClick && Math.abs(dy)<5) return;
+      skipClick = true;
+      cover.style.transform = 'translateY('+Math.max(0,Math.min(travel(),gesture.offset+dy))+'px)';
+    };
+    cover.onpointerup = e => {
+      if (gesture?.id !== e.pointerId) return;
+      if (skipClick) settle(gesture.offset + e.clientY - gesture.y > travel()/2);
+      gesture = null;
+    };
+    cover.onpointercancel = () => { gesture = null;settle(opened); };
+    cover.onclick = e => {
+      if (!skipClick || !e.detail) settle(!opened);
+      skipClick = false;
+    };
+  }
   function card() {
     const {rows,index} = review;
     if (index === rows.length) {
@@ -73,21 +110,17 @@ const notebook = (() => {
     }
     const first = state.reviewFirst === 'ko' ? 'ko' : 'en';
     const word = rows[index], other = first === 'en' ? 'ko' : 'en';
+    const form = reviewVerbForm(word.en);
     app.innerHTML = '<section class="panel notebook"><button class="minor" onclick="notes()">‹ 전체 목록</button><h1>단어 복습</h1>'+
       '<div class="reading-modes" role="group" aria-label="카드 앞면">'+[['en','영어 먼저'],['ko','뜻 먼저']].map(([key,label])=>'<button data-side="'+key+'" aria-pressed="'+(first===key)+'">'+label+'</button>').join('')+'</div>'+
       '<p class="review-position">'+(index+1)+' / '+rows.length+'</p><div class="study-card"><strong lang="'+first+'">'+esc(word[first])+'</strong>'+
-      '<button class="minor" aria-expanded="false" id="flip-card">'+(other==='ko'?'뜻 보기':'영어 보기')+'</button><p hidden id="card-answer" lang="'+other+'">'+esc(word[other])+'</p></div>'+
+      '<div class="review-pocket"><div id="card-answer" aria-hidden="true"><p lang="'+other+'">'+esc(word[other])+'</p>'+(form?'<small>'+esc(form)+'</small>':'')+'</div>'+
+      '<button id="flip-card" aria-controls="card-answer"></button></div></div><small class="review-help">가림막을 아래로 내리거나 눌러서 확인해요.</small>'+
       '<div class="book-turn"><button id="prev-card" '+(index===0?'disabled':'')+'>‹ 이전</button><button id="next-card">'+(index+1===rows.length?'복습 마치기':'다음 카드 ›')+'</button></div></section>';
     for (const button of app.querySelectorAll('[data-side]')) button.onclick = () => {
       state.reviewFirst = button.dataset.side;save();card();
     };
-    const flip = app.querySelector('#flip-card'), answer = app.querySelector('#card-answer');
-    const showLabel = flip.textContent;
-    flip.onclick = () => {
-      answer.hidden = !answer.hidden;
-      flip.setAttribute('aria-expanded',String(!answer.hidden));
-      flip.textContent = answer.hidden ? showLabel : '다시 가리기';
-    };
+    attachCover(other==='ko'?'뜻 보기':'영어 보기');
     app.querySelector('#prev-card').onclick = () => {review.index--;card();};
     app.querySelector('#next-card').onclick = () => {review.index++;card();};
   }
