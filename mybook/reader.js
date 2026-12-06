@@ -72,13 +72,19 @@ const myBook = (() => {
     const body = page.en.split(/([A-Za-z]+(?:[’'-][A-Za-z]+)*)/).map((part,i)=>i%2 ? wordButton(part) : esc(part)).join('');
     const words = [...new Set(book.pages.flatMap(p=>(p.en.match(token)||[]).map(normalize)))].sort();
     const gloss = word => id === 5 && word === 'front' ? '전선 (찬 공기와 따뜻한 공기가 만나는 경계)' : bookGloss[word];
-    const glossary = list => '<dl class="book-glossary">'+list.map(w=>'<div><dt>'+esc(w)+'</dt><dd>'+esc(gloss(normalize(w)))+'</dd></div>').join('')+'</dl>';
+    const pageNumber = book.start + pos;
+    const pageGloss = word => {
+      if (id === 5 && word === 'blue' && pageNumber === 140) return 'feeling blue는 마음이 울적하다는 뜻이에요.';
+      if (id === 5 && ['cats','dogs'].includes(word) && pageNumber === 141) return 'like cats and dogs는 이 문장에서 비가 억수같이 쏟아지는 모습을 나타내요.';
+      return gloss(word);
+    };
+    const glossary = (list, lookup = gloss) => '<dl class="book-glossary">'+list.map(w=>'<div><dt>'+esc(w)+'</dt><dd>'+esc(lookup(normalize(w)))+'</dd></div>').join('')+'</dl>';
     app.innerHTML = '<section class="panel book-reader">'+lessonHeader(id,false)+
       '<div class="page-strip" role="group" aria-label="교재 쪽수">'+book.pages.map((_,i)=>'<button aria-label="'+(book.start+i)+'쪽" '+(i===pos?'aria-current="page"':'')+' data-page="'+i+'">'+(book.start+i)+'</button>').join('')+'</div>'+
       '<p class="book-hint">좌우로 밀어 쪽을 넘겨요. 단어를 누르면 뜻을 보고 단어장에 담을 수 있어요.</p><div class="book-text" lang="en">'+body+'</div>'+
       '<details><summary>이 쪽 내용 살펴보기</summary><p>'+esc(page.ko)+'</p></details>'+
       '<div class="book-turn"><button '+(!pos?'disabled':'')+' onclick="myBook.open('+id+','+(pos-1)+')">‹ 이전 쪽</button><button '+(pos===book.pages.length-1?'disabled':'')+' onclick="myBook.open('+id+','+(pos+1)+')">다음 쪽 ›</button></div>'+
-      '<h2>단원 핵심 단어</h2>'+glossary(book.keys)+'<details><summary>본문 전체 단어 ('+words.length+')</summary>'+glossary(words)+'</details></section>';
+      '<h2>'+pageNumber+'쪽 핵심 단어</h2>'+glossary(page.keys,pageGloss)+'<details><summary>본문 전체 단어 ('+words.length+')</summary>'+glossary(words)+'</details></section>';
     const strip = app.querySelector('.page-strip');
     const current = strip.querySelector('[aria-current]');
     strip.scrollLeft = current.offsetLeft - (strip.clientWidth - current.offsetWidth) / 2;
@@ -109,12 +115,7 @@ const myBook = (() => {
       const button = e.target.closest('[data-word]');
       if (!button) return;
       const word = button.dataset.word;
-      const pageNumber = book.start + pos;
-      const phrase = id === 5 && word === 'blue' && pageNumber === 140
-        ? 'feeling blue는 마음이 울적하다는 뜻이에요.'
-        : id === 5 && ['cats','dogs'].includes(word) && pageNumber === 141
-        ? 'like cats and dogs는 이 문장에서 비가 억수같이 쏟아지는 모습을 나타내요.'
-        : gloss(word);
+      const phrase = pageGloss(word);
       notebook.collect(button.textContent,phrase,id,pageNumber);
       meaning(button.textContent,phrase);
     };
