@@ -22,3 +22,12 @@ button.book-word {display:inline;background:transparent;border:0;border-radius:3
 .card .book-cover {width:49px;height:61px;object-fit:contain;flex:none}
 
 .lesson-date {display:inline-block;white-space:nowrap;font-weight:500}
+.reading-modes,.workbook-cards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.reading-modes {margin:14px 0 20px}
+.reading-modes button {display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 4px;border:1px solid #aabdaf;border-radius:12px;background:white;color:#284d3f;font:inherit;font-weight:700}
+.reading-modes img {width:24px;height:32px;object-fit:contain}
+.reading-modes button[aria-pressed=true] {background:#254e40;color:white}
+.workbook-cards {align-items:start}
+.workbook-cards details {margin:0;background:#f2f6ed;border:1px solid #c6d4c8;border-radius:10px}
+.workbook-cards summary {padding:12px;color:#254e40;overflow-wrap:anywhere}
+.workbook-cards p {margin:0;padding:0 12px 12px}

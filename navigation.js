@@ -23,6 +23,7 @@ const appNavigation = (() => {
         case 'curriculum': course.open(item); break;
         case 'wh': whLesson.open(); break;
         case 'mybook': myBook.open(item); break;
+        case 'reading-workbook': myBook.workbook(item); break;
         case 'prep': prep.open(item); break;
         case 'v': item === null ? listV() : vocab(item); break;
         case 'r': item === null ? listR() : read(item); break;
