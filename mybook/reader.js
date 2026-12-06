@@ -61,9 +61,12 @@ const myBook = (() => {
     const book = bookLessons[id];
     if (!book) return menu();
     const key = 'mybook-page-' + id;
+    const previousPage = Number(localStorage.getItem(key));
     const pos = Math.max(0,Math.min(book.pages.length-1,Number(offset ?? localStorage.getItem(key) ?? (id === 2 ? 0 : 1)) || 0));
     localStorage.setItem(key,pos);
-    shell('r',id,'mybook');
+    const turning = history.state?.eggScreen?.section === 'mybook' && history.state.eggScreen.item === id && offset !== undefined;
+    const scroll = window.scrollY;
+    if (!turning) shell('r',id,'mybook');
     const page = book.pages[pos];
     const wordButton = word => '<button class="book-word" data-word="'+esc(normalize(word))+'">'+esc(word)+'</button>';
     const body = page.en.split(/([A-Za-z]+(?:[’'-][A-Za-z]+)*)/).map((part,i)=>i%2 ? wordButton(part) : esc(part)).join('');
@@ -71,13 +74,38 @@ const myBook = (() => {
     const gloss = word => id === 5 && word === 'front' ? '전선 (찬 공기와 따뜻한 공기가 만나는 경계)' : bookGloss[word];
     const glossary = list => '<dl class="book-glossary">'+list.map(w=>'<div><dt>'+esc(w)+'</dt><dd>'+esc(gloss(normalize(w)))+'</dd></div>').join('')+'</dl>';
     app.innerHTML = '<section class="panel book-reader">'+lessonHeader(id,false)+
-      '<label class="book-select">교재 쪽수 <select id="book-page">'+book.pages.map((_,i)=>'<option value="'+i+'" '+(i===pos?'selected':'')+'>'+(book.start+i)+'쪽</option>').join('')+'</select></label>'+
-      '<p class="book-hint">궁금한 단어를 눌러 뜻을 확인해요.</p><div class="book-text" lang="en">'+body+'</div>'+
+      '<div class="page-strip" role="group" aria-label="교재 쪽수">'+book.pages.map((_,i)=>'<button aria-label="'+(book.start+i)+'쪽" '+(i===pos?'aria-current="page"':'')+' data-page="'+i+'">'+(book.start+i)+'</button>').join('')+'</div>'+
+      '<p class="book-hint">좌우로 밀어 쪽을 넘겨요. 단어를 누르면 뜻을 보고 단어장에 담을 수 있어요.</p><div class="book-text" lang="en">'+body+'</div>'+
       '<details><summary>이 쪽 내용 살펴보기</summary><p>'+esc(page.ko)+'</p></details>'+
       '<div class="book-turn"><button '+(!pos?'disabled':'')+' onclick="myBook.open('+id+','+(pos-1)+')">‹ 이전 쪽</button><button '+(pos===book.pages.length-1?'disabled':'')+' onclick="myBook.open('+id+','+(pos+1)+')">다음 쪽 ›</button></div>'+
       '<h2>단원 핵심 단어</h2>'+glossary(book.keys)+'<details><summary>본문 전체 단어 ('+words.length+')</summary>'+glossary(words)+'</details></section>';
-    document.querySelector('#book-page').onchange = e => open(id,Number(e.target.value));
-    document.querySelector('.book-text').onclick = e => {
+    const strip = app.querySelector('.page-strip');
+    const current = strip.querySelector('[aria-current]');
+    strip.scrollLeft = current.offsetLeft - (strip.clientWidth - current.offsetWidth) / 2;
+    strip.onclick = e => {
+      if (!e.target.matches('[data-page]')) return;
+      open(id,Number(e.target.dataset.page));
+      app.querySelector('.page-strip [aria-current]').focus({preventScroll:true});
+    };
+    if (turning) window.scrollTo(0,scroll);
+    const text = app.querySelector('.book-text');
+    if (turning && pos !== previousPage && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      text.animate([{opacity:0.5, transform:'translateX('+(pos > previousPage ? 18 : -18)+'px)'},{opacity:1, transform:'translateX(0)'}],{duration:180,easing:'ease-out'});
+    }
+    let start;
+    text.ontouchstart = e => { start = e.touches.length === 1 ? e.touches[0] : null; };
+    text.ontouchcancel = () => { start = null; };
+    text.addEventListener('touchend', e => {
+      if (!start) return;
+      const dx = e.changedTouches[0].clientX - start.clientX;
+      const dy = e.changedTouches[0].clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy)*1.5) return;
+      e.preventDefault();
+      const next = pos + (dx < 0 ? 1 : -1);
+      if (book.pages[next]) open(id,next);
+    }, {passive:false});
+    text.onclick = e => {
       const button = e.target.closest('[data-word]');
       if (!button) return;
       const word = button.dataset.word;
@@ -87,6 +115,7 @@ const myBook = (() => {
         : id === 5 && ['cats','dogs'].includes(word) && pageNumber === 141
         ? 'like cats and dogs는 이 문장에서 비가 억수같이 쏟아지는 모습을 나타내요.'
         : gloss(word);
+      notebook.collect(button.textContent,phrase,id,pageNumber);
       meaning(button.textContent,phrase);
     };
   }

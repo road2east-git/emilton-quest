@@ -30,6 +30,7 @@ const appNavigation = (() => {
         case 'g': item === null ? listGrammar() : grammar(item); break;
         case 'arcade': arcade(item); break;
         case 'notes': notes(); break;
+        case 'word-review': notebook.start(); break;
         default:
           home();
           if (screen.day && screen.pickedOn === dateKey()) {

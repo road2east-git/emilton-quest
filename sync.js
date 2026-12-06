@@ -56,7 +56,7 @@ const sheetSync = (() => {
     state.notes.sort((a,b)=>b.date.localeCompare(a.date));
     if(!state.last){const latest=reply.progress.slice().sort((a,b)=>b.time-a.time)[0];if(latest)state.last={kind:latest.k,i:latest.i}}
     localStorage.setItem(key,JSON.stringify(state));settings();signatures=remember();
-    if(view==='home')home();else if(view==='notes')notes();
+    if(view==='home')home();else if(history.state?.eggScreen?.section==='notes' && !dialog.open)notes();
   }
   async function sync(){
     if(busy||!cfg.code)return;

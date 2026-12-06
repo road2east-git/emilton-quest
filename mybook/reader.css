@@ -31,3 +31,18 @@ button.book-word {display:inline;background:transparent;border:0;border-radius:3
 .workbook-cards details {margin:0;background:#f2f6ed;border:1px solid #c6d4c8;border-radius:10px}
 .workbook-cards summary {padding:12px;color:#254e40;overflow-wrap:anywhere}
 .workbook-cards p {margin:0;padding:0 12px 12px}
+.page-strip {position:relative;display:flex;gap:5px;overflow-x:auto;padding:5px 2px 8px;border-bottom:1px solid #cbd9d0}
+.page-strip button {min-width:46px;min-height:44px;padding:6px;border:0;border-radius:8px;background:#eff2e9;color:#315040;font:inherit}
+.page-strip [aria-current] {background:#254e40;color:white;font-weight:bold}
+.book-text {touch-action:pan-y;min-height:7rem}
+.note-row {display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 0;border-top:1px solid #d4ddd3}
+.note-row div {min-width:0;overflow-wrap:anywhere}
+.note-row p {margin:4px 0}
+.note-row small,.review-position,.notebook h2 small {color:#506258;font-size:.88rem}
+.notebook .study-card {padding:28px 16px;min-height:200px;text-align:center;background:#f1f5eb;border:1px solid #becdc0;border-radius:16px;overflow-wrap:anywhere}
+.study-card strong {display:block;font-size:clamp(1.55rem,6vw,2.5rem);line-height:1.3;margin:12px 0 24px}
+.study-card p {font-size:1.24rem;font-weight:650}
+.review-position {text-align:right;margin:0 0 6px}
+.notebook .book-turn {margin-top:16px}
+#word-editor label {display:grid;gap:4px;margin:12px 0}
+#word-editor input {width:100%;font:inherit;padding:9px;border:1px solid #aabdaf;border-radius:8px;box-sizing:border-box}
