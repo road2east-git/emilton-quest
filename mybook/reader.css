@@ -6,6 +6,10 @@
 .book-choice span {font-size:.85rem}
 .book-menu h2,.book-reader h2 {margin:26px 0 12px;font-size:1.15rem}
 .book-link {background:#eef7ef;font-weight:700}
+.workshop-list {margin:12px 0;background:#fffdf6;color:#254e40;border:1px solid #bdcec4;border-radius:13px;padding:0 12px}
+.workshop-list summary {padding:13px 0;font-weight:700;cursor:pointer}
+.workshop-list .book-link {font-size:.94rem;line-height:1.45;word-break:keep-all}
+.book-reader #answers {margin-top:12px}
 .book-text {white-space:pre-wrap;font:1.35rem/1.95 Georgia,serif;color:#253a32;margin:16px 0 24px;border-left:3px solid #e3be69;padding-left:14px}
 button.book-word {display:inline;background:transparent;border:0;border-radius:3px;padding:0;margin:0;font:inherit;color:inherit;box-shadow:none;cursor:pointer}
 .book-word:hover,.book-word:focus-visible {background:#fce5a9}

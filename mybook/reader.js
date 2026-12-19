@@ -9,7 +9,7 @@ const myBook = (() => {
         bookLessons.slice(group * 4, group * 4 + 4).map((book, index) => {
           const id = group * 4 + index;
           return '<button class="book-choice" onclick="myBook.open('+id+')"><small>Lesson '+(id+1)+lessonDates('reading',id+1)+'</small><strong>'+esc(book.title)+'</strong><span>'+book.start+'–'+(book.start+book.pages.length-1)+'쪽　›</span></button>';
-        }).join('')).join('') + '</section>';
+        }).join('')).join('') + study.novelMenu() + '</section>';
   }
   function entries(day, book) {
     const links = new Set();
@@ -31,7 +31,7 @@ const myBook = (() => {
         links.add('<button class="book-link" onclick="'+action+'('+(n-1)+')">'+esc(label)+'　›</button>');
       }
     }
-    return [...links].join('');
+    return [...links].join('') + (book ? '' : study.dateLinks(day));
   }
   function lessonHeader(id, isWorkbook) {
     const choices = [
@@ -54,13 +54,16 @@ const myBook = (() => {
       ).join('');
       pages += '<section><h2>워크북 '+(unit.start + offset / 5)+'쪽</h2><div class="workbook-cards">'+cards+'</div></section>';
     }
-    app.innerHTML = '<section class="panel book-reader">'+lessonHeader(id,true)+
+    app.innerHTML = '<section class="panel book-reader">'+lessonHeader(id,true)+study.link('reading'+id,'독해 연습')+
       '<p class="book-hint">영어를 보고 뜻을 떠올린 뒤 단어를 눌러 확인해요.</p>'+pages+'</section>';
   }
   function open(id, offset) {
     const book = bookLessons[id];
     if (!book) return menu();
-    const key = 'mybook-page-' + id;
+    const key = id === 7 ? 'mybook-page-7-from176' : 'mybook-page-' + id;
+    if (id === 7 && localStorage.getItem(key) === null && localStorage.getItem('mybook-page-7') !== null) {
+      localStorage.setItem(key,Number(localStorage.getItem('mybook-page-7'))+1);
+    }
     const previousPage = Number(localStorage.getItem(key));
     const pos = Math.max(0,Math.min(book.pages.length-1,Number(offset ?? localStorage.getItem(key) ?? (id === 2 ? 0 : 1)) || 0));
     localStorage.setItem(key,pos);

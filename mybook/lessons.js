@@ -584,7 +584,7 @@ const bookLessons = [
   {
     "title": "Whatever the Weather",
     "ko": "어떤 날씨든",
-    "start": 177,
+    "start": 176,
     "keys": [
       "splatter",
       "rumble",
@@ -596,6 +596,11 @@ const bookLessons = [
       "shimmering"
     ],
     "pages": [
+      {
+        "keys": ["poetry", "rhythm", "senses", "repetition", "evidence"],
+        "en": "Prepare to Read\nGenre Study\nPoetry uses images, sounds, and rhythm to express feelings. As you read the poems in Whatever the Weather, look for:\nwords that appeal to the senses\nwords that make you think of powerful images or pictures\nwords that are fun to say or that sound unique\nrepetition of sounds, words, or lines\n\nSet a Purpose\nAsk questions before, during, and after you read to help you get information or understand the text. Look for evidence in the text and pictures to answer your questions.\n\nPower Words\nsplatter, rumble, slather, glide, covers, creep, slithering, shimmering",
+        "ko": "시를 읽으며 오감으로 느낄 수 있는 말과 반복되는 소리를 찾아요. 읽기 전과 읽는 중, 읽은 뒤에 질문하고 글과 그림에서 근거를 찾아요."
+      },
       {
         "keys": ["whatever", "weather", "collection", "poems"],
         "en": "Whatever the Weather\nA Collection of Poems",

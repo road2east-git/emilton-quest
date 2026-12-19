@@ -1196,5 +1196,11 @@ const bookGloss = {
   "boothroyd": "부스로이드(성)",
   "kingsley": "킹즐리(이름)",
   "essays": "의견을 담은 글들",
-  "tom": "톰(이름)"
+  "tom": "톰(이름)",
+  "senses": "감각", "lines": "시의 행들", "uses": "사용한다", "express": "표현하다",
+  "poetry": "시", "feelings": "감정", "sounds": "소리들", "evidence": "근거",
+  "images": "머릿속에 떠오르는 장면", "appeal": "마음을 끌다, 감각에 호소하다",
+  "pictures": "그림들", "answer": "대답하다", "understand": "이해하다", "rhythm": "리듬",
+  "information": "정보", "questions": "질문들", "unique": "독특한", "purpose": "목적",
+  "repetition": "반복", "words": "단어들", "genre": "글의 종류", "text": "글", "power": "힘"
 };
