@@ -82,3 +82,9 @@ body>nav button {flex:1;max-width:230px;font-size:clamp(13px,3.7vw,16px);white-s
 .scan-tools strong {margin-right:auto;font-size:.92rem}
 .scan-tools [aria-pressed=true] {background:#254e40;color:white}
 .stanley-reader .page-strip {scroll-margin-top:8px}
+.novel-page {touch-action:pan-y pinch-zoom}
+.novel-page .book-text {margin-top:5px;line-height:1.85;overflow-wrap:anywhere}
+.novel-page .book-word {max-width:100%;overflow-wrap:anywhere}
+.novel-art {display:block;width:100%;max-width:480px;margin:0 auto 16px;border-radius:10px}
+#novel-keys {margin-bottom:20px}
+#novel-keys .book-word {text-align:left;overflow-wrap:anywhere;max-width:100%}
