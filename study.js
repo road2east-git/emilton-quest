@@ -84,7 +84,7 @@ const study = (() => {
     const first = 19+i*4;
     const words = terms.split(',').map(term=>term.split('|'));
     lessons['novel'+i] = {
-      section:'r',back:'listR()',title:name,guide,words,
+      section:'r',back:"study.menu('novelwb')",title:name,guide,words,
       subtitle:'Flat Stanley / '+chapter+' / 원서 '+range+'쪽 / Novel Workbook '+first+'~'+(first+3)+'쪽',
       questions:questions.map(q=>({q}))
     };
@@ -112,17 +112,81 @@ const study = (() => {
         ['plant bulbs에서 plant는 어떤 뜻인가요?','심다','식물','구근을 땅에 넣는 행동이에요.'],
         ['a tiny plant에서 plant는 어떤 뜻인가요?','식물','심다','tiny가 꾸미는 명사예요.']
       ].map(q=>({q})) : [];
-    lessons['vocab'+i]={section:'v',back:'listV()',title,guide,words,questions:()=>questions().concat(extra),subtitle:'Vocabulary Workbook / '+pages+'쪽'};
+    lessons['vocab'+i]={section:'v',back:"study.menu('vocabwb')",title,guide,words,questions:()=>questions().concat(extra),subtitle:'Vocabulary Workshop Workbook / '+pages+'쪽'};
+  });
+  const workbookPages = [[4,12],[8,16],[20,28],[24,32],[36,44],[40,48],[52,56]];
+  workbookPages.slice(0,6).forEach(([first,writing],i)=>{
+    const words = units[i].words;
+    lessons['workshop'+i] = {
+      section:'v',back:"study.menu('vocabwb')",title:'Unit '+(i+1),
+      subtitle:'Vocabulary Workshop Workbook / '+first+'~'+(first+3)+'쪽, '+writing+'~'+(writing+3)+'쪽',
+      guide:'A와 B의 단어를 빈칸에 넣고 뜻을 복습해요. 쓰기 연습은 책에서 품사를 확인하고 자기 문장을 만들어 보세요.',
+      words:words.map(w=>[w.en,w.ko]),
+      questions:()=>words.flatMap(w=>{
+        const others=shuffled(words.filter(x=>x!==w)).slice(0,2);
+        const blank=w.example.replace(new RegExp('\\b'+w.en+'\\b','i'),'_____');
+        return [
+          {q:[blank,w.en,...others.map(x=>x.en),w.why],translation:w.translation},
+          {q:[w.clue,w.en,...others.map(x=>x.en),w.why],translation:w.clueKo}
+        ];
+      })
+    };
+  });
+  grammarLessons.forEach((lesson,i)=>{
+    const first=4+i*2;
+    lessons['grammarwb'+i]={
+      section:'g',back:"study.menu('grammarwb')",title:grammarTitles[i],
+      subtitle:'Grammar Now 1 Workbook / Unit '+(i+1)+' / '+first+'~'+(first+1)+'쪽',
+      guide:lesson.rule,
+      questions:()=>lesson.scenes.map(scene=>{
+        const others=shuffled(lesson.scenes.filter(x=>x.en!==scene.en)).slice(0,2);
+        return {q:[scene.ko,scene.en,...others.map(x=>x.en),scene.why]};
+      })
+    };
   });
   function link(key,label) {
     return '<button class="book-link" onclick="study.open(&quot;'+key+'&quot;)">'+esc(label)+'　›</button>';
   }
-  function novelMenu(){
-    return '<h2>Flat Stanley</h2>'+novels.map(([chapter,name],i)=>
-      '<button class="book-choice" onclick="study.open(&quot;novel'+i+'&quot;)"><small>Unit '+(i+1)+lessonDates('novel',i+1)+'</small><strong>'+esc(name)+'</strong><span>'+chapter+'</span></button>').join('');
+  const books = [
+    ['reading','Lesson 1–8','listR()'],['comp','Into Reading / Lesson 1–8','myBook.menu(true)'],
+    ['vocab','Unit 1–14','listV()'],['vocabwb','Volume 1 / Unit 1–7'],
+    ['grammar','Unit 1–20','listGrammar()'],['grammarwb','Unit 1–20'],
+    ['novel','Chapter 1–5'],['novelwb','Flat Stanley / Unit 1–4']
+  ];
+  function shelf(){
+    return '<div class="cards shelf">'+books.map(([id,range,action])=>
+      '<button class="card" data-book="'+id+'" onclick="'+(action || "study.menu('"+id+"')")+'">'+
+      '<img class="book-cover" src="./covers/'+id+'.webp" alt=""><span><strong>'+esc(course.bookTitle(id)).replace('Grammar Now 1','Grammar Now&nbsp;1').replace('Vocabulary Workshop','Vocabulary&nbsp;Workshop')+
+      '</strong><small>'+range+'</small></span><span aria-hidden="true">›</span></button>'
+    ).join('')+'</div>';
   }
-  function vocabMenu(){
-    return '<details class="workshop-list"><summary>Vocabulary Workbook / Unit 7</summary>'+practice.map(([pages,name],i)=>link('vocab'+i,name+' ('+pages+'쪽)')).join('')+'</details>';
+  function menu(id){
+    const section={vocabwb:'v',grammarwb:'g',novel:'r',novelwb:'r'}[id];
+    if (!section) return home();
+    shell(section,id,'book-list');
+    let body='';
+    if (id==='vocabwb') {
+      body='<p class="book-hint">Volume 1 / 실물 워크북을 펴고 연습해요.</p>';
+      workbookPages.forEach(([first,writing],i)=>{
+        if (i===6) {
+          body+='<h2 id="workshop-seven">Unit 7'+lessonDates('vocab',7)+'</h2>'+
+            practice.map(([pages,name],j)=>link('vocab'+j,name+' ('+pages+'쪽)')).join('');
+        } else {
+          body+=link('workshop'+i,'Unit '+(i+1)+'　'+first+'–'+(first+3)+'쪽, '+writing+'–'+(writing+3)+'쪽');
+        }
+      });
+      body+='<button class="minor" onclick="listV()">Level Purple 본책 보기</button>';
+    } else if (id==='grammarwb') {
+      body=grammarTitles.map((title,i)=>'<button class="book-choice" onclick="study.open(&quot;grammarwb'+i+'&quot;)"><small>Unit '+(i+1)+lessonDates('grammar',i+1)+'</small><strong>'+esc(title)+'</strong><span>'+(4+2*i)+'–'+(5+2*i)+'쪽</span></button>').join('');
+    } else {
+      body=novels.map(([chapter,name,range,guide],i)=>{
+        const first=19+i*4;
+        const date=lessonDates('novel',i+1);
+        if (id==='novel') return '<h2>'+chapter+date+'</h2><strong>'+esc(name)+'</strong><p>원서 '+range+'쪽</p><p>'+esc(guide)+'</p>'+link('novel'+i,'Novel Workbook / Unit '+(i+1));
+        return '<button class="book-choice" onclick="study.open(&quot;novel'+i+'&quot;)"><small>Unit '+(i+1)+date+'</small><strong>'+esc(name)+'</strong><span>'+first+'–'+(first+3)+'쪽</span></button>';
+      }).join('');
+    }
+    app.innerHTML='<section class="panel book-menu"><button class="minor" onclick="home()">‹ 첫 화면</button><h1>'+esc(course.bookTitle(id)).replace('Grammar Now 1','Grammar Now&nbsp;1').replace('Vocabulary Workshop','Vocabulary&nbsp;Workshop')+'</h1>'+body+'</section>';
   }
   function dateLinks(day){
     const schedule = {
@@ -196,5 +260,5 @@ const study = (() => {
     }
     render();
   }
-  return {open,link,dateLinks,novelMenu,vocabMenu};
+  return {open,link,dateLinks,shelf,menu};
 })();

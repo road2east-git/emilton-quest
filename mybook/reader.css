@@ -24,6 +24,14 @@ button.book-word {display:inline;background:transparent;border:0;border-radius:3
 .book-select {font-weight:700}
 .book-hint {font-size:.88rem;color:#506258}
 .card .book-cover {width:49px;height:61px;object-fit:contain;flex:none}
+.shelf .card {grid-template-columns:50px minmax(0,1fr) 12px;gap:12px;padding:14px}
+.shelf .card strong {font-size:1.04rem;line-height:1.3;overflow-wrap:anywhere;text-wrap:balance}
+.shelf .card small {display:block;margin-top:5px;color:#506258;font-size:.86rem}
+.shelf .card span:last-child {font-size:1.45rem;color:#426354}
+.shelf .book-cover {height:66px;width:50px}
+.book-menu h1,.book-reader h1 {overflow-wrap:anywhere;text-wrap:balance}
+.book-menu .book-choice {grid-template-columns:minmax(0,1fr) auto}
+.book-menu .book-choice strong {overflow-wrap:anywhere}
 
 .lesson-date {display:inline-block;white-space:nowrap;font-weight:500}
 .reading-modes,.workbook-cards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}

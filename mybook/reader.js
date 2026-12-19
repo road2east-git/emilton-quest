@@ -1,15 +1,17 @@
 const myBook = (() => {
   const token = /[A-Za-z]+(?:[’'-][A-Za-z]+)*/g;
   const normalize = word => word.toLowerCase().replaceAll('’', "'");
-  function menu() {
-    shell('r');
+  function menu(workbookFirst = false) {
+    shell('r',null,workbookFirst ? 'reading-list' : 'r');
     const groups = ['Lead the Way', 'Weather Wise'];
-    app.innerHTML = '<section class="panel book-menu"><small>Reading</small><h1>Into Reading myBook 3</h1><p class="book-hint">단원을 열어 본문을 읽고 워크북 단어를 익혀요.</p>' +
+    app.innerHTML = '<section class="panel book-menu"><small>Reading</small><h1>'+course.bookTitle(workbookFirst?'comp':'reading')+'</h1><p class="book-hint">단원을 열어 본문을 읽고 워크북 단어를 익혀요.</p>' +
       groups.map((name, group) => '<h2>Module ' + (5 + group) + '　' + name + '</h2>' +
         bookLessons.slice(group * 4, group * 4 + 4).map((book, index) => {
           const id = group * 4 + index;
-          return '<button class="book-choice" onclick="myBook.open('+id+')"><small>Lesson '+(id+1)+lessonDates('reading',id+1)+'</small><strong>'+esc(book.title)+'</strong><span>'+book.start+'–'+(book.start+book.pages.length-1)+'쪽　›</span></button>';
-        }).join('')).join('') + study.novelMenu() + '</section>';
+          const first = workbookFirst ? readingWorkbooks[id].start : book.start;
+          const last = first + (workbookFirst ? 2 : book.pages.length-1);
+          return '<button class="book-choice" onclick="myBook.'+(workbookFirst?'workbook':'open')+'('+id+')"><small>Lesson '+(id+1)+lessonDates('reading',id+1)+'</small><strong>'+esc(book.title)+'</strong><span>'+first+'–'+last+'쪽　›</span></button>';
+        }).join('')).join('') + '</section>';
   }
   function entries(day, book) {
     const links = new Set();
@@ -38,7 +40,7 @@ const myBook = (() => {
       ['본문 읽기', 'reading', 'open', !isWorkbook],
       ['워크북 단어', 'comp', 'workbook', isWorkbook]
     ];
-    return '<button class="minor" onclick="listR()">‹ 단원 목록</button><p>Into Reading myBook 3 / Lesson '+(id+1)+lessonDates('reading',id+1)+'</p><h1>'+esc(bookLessons[id].title)+'</h1>'+
+    return '<button class="minor" onclick="myBook.menu('+isWorkbook+')">‹ 단원 목록</button><p>Into Reading myBook 3 / Lesson '+(id+1)+lessonDates('reading',id+1)+'</p><h1>'+esc(bookLessons[id].title)+'</h1>'+
       '<div class="reading-modes" role="group" aria-label="학습 선택">'+choices.map(([label, cover, action, active]) =>
         '<button aria-pressed="'+active+'" onclick="myBook.'+action+'('+id+')"><img src="./covers/'+cover+'.webp" alt="">'+label+'</button>'
       ).join('')+'</div>';
