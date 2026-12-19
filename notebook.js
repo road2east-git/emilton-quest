@@ -18,7 +18,7 @@ const notebook = (() => {
       const id = identity(n.en,n.ko);
       const edit = state.noteEdits?.[id];
       if (edit?.removed || distinct.has(id)) continue;
-      const source = n.page ? bookLessons[n.lesson].title+' '+n.page+'쪽'
+      const source = n.page ? (n.lesson==='novel'?'Flat Stanley':n.lesson==='novelwb'?'Novel Workbook':bookLessons[n.lesson].title)+' '+n.page+'쪽'
         : n.day ? (n.book || 'Cloudette')+' ('+n.day+'일 예습)' : readings[n.lesson]?.ko || 'Reading';
       distinct.set(id,{id,en:edit?.en ?? n.en,ko:edit?.ko ?? n.ko,source});
     }

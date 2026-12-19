@@ -25,7 +25,7 @@ function grammar(i) {
   if(!p.route){p.route=shuffled(lesson.scenes.map((_,j)=>j));save()}
   if(p.done)return grammarReward(i);
   const stage=p.pos;
-  app.innerHTML='<section class="panel grammar-panel">'+prep.grammarBack(i)+'<button class="back" onclick="listGrammar()">‹ 문법 놀이터</button><div class="grammar-meta"><strong>Unit '+(i+1)+'</strong><span>'+esc(grammarTitles[i])+'</span></div><small class="grammar-status">'+grammarPhases[stage]+'</small><h1>'+esc(lesson.mission)+'</h1>'+bar(stage,4)+'<div id="activity"></div><div id="gFeedback" class="grammar-feedback" aria-live="polite"></div><div id="gNext"></div></section>';
+  app.innerHTML='<section class="panel grammar-panel">'+prep.grammarBack(i)+'<button class="back" onclick="listGrammar()">‹ 문법 단원 목록</button><div class="grammar-meta"><strong>Unit '+(i+1)+'</strong><span>'+esc(grammarTitles[i])+'</span></div><small class="grammar-status">'+grammarPhases[stage]+'</small><h1>'+esc(lesson.mission)+'</h1>'+bar(stage,4)+'<div id="activity"></div><div id="gFeedback" class="grammar-feedback" aria-live="polite"></div><div id="gNext"></div></section>';
   if(stage===0) return grammarExplore(i,p.seen?.at(-1)??0);
   if(stage===3) return grammarBuild(i);
   grammarMatch(i,stage);

@@ -25,6 +25,8 @@ const myBook = (() => {
         if (cls.books.includes('reading') && bookLessons[n-1]) {
           action = 'myBook.open'; label = 'Reading　' + bookLessons[n-1].title;
           if (!cls.title.toLowerCase().includes(bookLessons[n-1].title.toLowerCase())) label += ' (Lesson '+n+' 본문)';
+        } else if (cls.books.includes('novel')) {
+          action = 'stanley.open'; label = 'Flat Stanley　'+study.novelInfo(n-1).chapter;
         } else if (cls.books.includes('grammar') && grammarLessons[n-1]) {
           action = 'grammar'; label = 'Grammar　Unit ' + n;
         } else if (cls.books.includes('vocab') && units[n-1]) {

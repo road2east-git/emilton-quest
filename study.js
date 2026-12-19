@@ -84,7 +84,7 @@ const study = (() => {
     const first = 19+i*4;
     const words = terms.split(',').map(term=>term.split('|'));
     lessons['novel'+i] = {
-      section:'r',back:"study.menu('novelwb')",title:name,guide,words,
+      section:'r',back:'stanley.open('+i+',true)',title:name,guide,words,
       subtitle:'Flat Stanley / '+chapter+' / 원서 '+range+'쪽 / Novel Workbook '+first+'~'+(first+3)+'쪽',
       questions:questions.map(q=>({q}))
     };
@@ -160,6 +160,10 @@ const study = (() => {
       '</strong><small>'+range+'</small></span><span aria-hidden="true">›</span></button>'
     ).join('')+'</div>';
   }
+  function library(){
+    shell('books');
+    app.innerHTML='<section class="sectiontitle"><h1>교재별 예습</h1></section>'+shelf();
+  }
   function menu(id){
     const section={vocabwb:'v',grammarwb:'g',novel:'r',novelwb:'r'}[id];
     if (!section) return home();
@@ -179,14 +183,14 @@ const study = (() => {
     } else if (id==='grammarwb') {
       body=grammarTitles.map((title,i)=>'<button class="book-choice" onclick="study.open(&quot;grammarwb'+i+'&quot;)"><small>Unit '+(i+1)+lessonDates('grammar',i+1)+'</small><strong>'+esc(title)+'</strong><span>'+(4+2*i)+'–'+(5+2*i)+'쪽</span></button>').join('');
     } else {
-      body=novels.map(([chapter,name,range,guide],i)=>{
+      body=novels.map(([chapter,name,range],i)=>{
         const first=19+i*4;
         const date=lessonDates('novel',i+1);
-        if (id==='novel') return '<h2>'+chapter+date+'</h2><strong>'+esc(name)+'</strong><p>원서 '+range+'쪽</p><p>'+esc(guide)+'</p>'+link('novel'+i,'Novel Workbook / Unit '+(i+1));
-        return '<button class="book-choice" onclick="study.open(&quot;novel'+i+'&quot;)"><small>Unit '+(i+1)+date+'</small><strong>'+esc(name)+'</strong><span>'+first+'–'+(first+3)+'쪽</span></button>';
+        const book=id==='novel';
+        return '<button class="book-choice" onclick="stanley.open('+i+','+(!book)+')"><small>'+(book?chapter:'Unit '+(i+1))+date+'</small><strong>'+esc(name)+'</strong><span>'+(book?range:first+'–'+(first+3))+'쪽　›</span></button>';
       }).join('');
     }
-    app.innerHTML='<section class="panel book-menu"><button class="minor" onclick="home()">‹ 첫 화면</button><h1>'+esc(course.bookTitle(id)).replace('Grammar Now 1','Grammar Now&nbsp;1').replace('Vocabulary Workshop','Vocabulary&nbsp;Workshop')+'</h1>'+body+'</section>';
+    app.innerHTML='<section class="panel book-menu"><button class="minor" onclick="study.library()">‹ 교재별 예습</button><h1>'+esc(course.bookTitle(id)).replace('Grammar Now 1','Grammar Now&nbsp;1').replace('Vocabulary Workshop','Vocabulary&nbsp;Workshop')+'</h1>'+body+'</section>';
   }
   function dateLinks(day){
     const schedule = {
@@ -226,7 +230,7 @@ const study = (() => {
     if (orders[key]?.length !== tasks.length) orders[key]=newOrder();
     const panel=document.createElement('section');
     panel.className='panel book-reader';
-    panel.innerHTML='<button class="minor" onclick="'+lesson.back+'">‹ '+(key.startsWith('reading')?'워크북 단어':'교재 목록')+'</button><p class="book-hint">'+esc(lesson.subtitle)+'</p><h1>'+esc(lesson.title)+'</h1><p>'+esc(lesson.guide)+'</p>';
+    panel.innerHTML='<button class="minor" onclick="'+lesson.back+'">‹ '+(key.startsWith('reading')?'워크북 단어':key.startsWith('novel')?'워크북 읽기':'교재 목록')+'</button><p class="book-hint">'+esc(lesson.subtitle)+'</p><h1>'+esc(lesson.title)+'</h1><p>'+esc(lesson.guide)+'</p>';
     if (lesson.words) {
       panel.insertAdjacentHTML('beforeend','<details><summary>단어 살펴보기 ('+lesson.words.length+')</summary><dl class="book-glossary">'+lesson.words.map(([en,ko])=>'<div><dt>'+esc(en)+'</dt><dd>'+esc(ko)+'</dd></div>').join('')+'</dl></details>');
     }
@@ -260,5 +264,9 @@ const study = (() => {
     }
     render();
   }
-  return {open,link,dateLinks,shelf,menu};
+  function novelInfo(i){
+    const [chapter,name,range,guide]=novels[i];
+    return {chapter,name,range,guide,words:lessons['novel'+i].words};
+  }
+  return {open,link,dateLinks,shelf,menu,library,novelInfo};
 })();
